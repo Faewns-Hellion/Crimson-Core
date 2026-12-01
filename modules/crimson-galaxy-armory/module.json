@@ -1,0 +1,39 @@
+{
+  "id": "crimson-galaxy-armory",
+  "title": "Crimson Galaxy Armory",
+  "description": "The Crimson Galaxy console skin of the armory sheet for dnd5e: hoard gauge, initiative plate, item pages, rest controls and a toolbox that launches active Crimson modules.",
+  "version": "0.1.4",
+  "authors": [
+    {
+      "name": "Faewns-Hellion",
+      "url": "https://github.com/Faewns-Hellion"
+    }
+  ],
+  "compatibility": {
+    "minimum": "14.368",
+    "verified": "14.368"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "dnd5e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "5.3.3",
+          "verified": "6.0.6"
+        }
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/armory.mjs"
+  ],
+  "styles": [
+    "styles/armory.css"
+  ],
+  "readme": "https://raw.githubusercontent.com/Faewns-Hellion/Crimson-Core/main/README.md",
+  "url": "https://github.com/Faewns-Hellion/Crimson-Core",
+  "manifest": "https://raw.githubusercontent.com/Faewns-Hellion/Crimson-Core/main/modules/crimson-galaxy-armory/module.json",
+  "download": "https://raw.githubusercontent.com/Faewns-Hellion/Crimson-Core/main/dist/crimson-galaxy-armory-0.1.4.zip",
+  "bugs": "https://github.com/Faewns-Hellion/Crimson-Core/issues"
+}

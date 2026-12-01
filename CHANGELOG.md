@@ -5,6 +5,28 @@ version each affected module moved to.
 
 ---
 
+## 2026-12-01 — Crimson Galaxy Armory joins the free tier
+
+`crimson-galaxy-armory` 0.1.4 is a **Crimson Initiate** module now, mirrored into this
+repository and published from it like the rest of the free tier. Its version is unchanged;
+only the tier moved.
+
+**Why.** The fantasy armory has been free since the first release: same sheet, same inventory
+pages, same module toolbox. Keeping the Galaxy skin behind a paid tier meant a free fantasy
+table got a character sheet while a free Galaxy table did not, for art rather than for
+features. Both armory sheets are free from here on.
+
+### Changed
+
+- `tiers.json` — the public tier is nine modules: `crimson-hub`, `crimson-fantasy-armory`,
+  `crimson-galaxy-armory`, `crimson-dragon-theme`, `crimson-galaxy-theme`, `crimson-drafts`,
+  `crimson-icons`, `crimson-obsidian`, `crimson-grimoire`.
+- Galaxy Table drops `crimson-galaxy-armory` and keeps eight modules. All-Access and Architect
+  still list everything.
+- `README.md` — tier table, the free-module table and the two-armory install note updated.
+
+---
+
 ## 2026-12-01 — Vault readers and the Galaxy theme join the free tier
 
 `crimson-obsidian`, `crimson-grimoire` and `crimson-galaxy-theme` are **Crimson Initiate**

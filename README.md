@@ -8,18 +8,19 @@ This repository is the **Crimson Initiate** tier from my collection of modules. 
 
 | Tier | Price | Modules |
 | --- | --- | --- |
-| **Crimson Initiate** | Free | `crimson-hub`, `crimson-fantasy-armory`, `crimson-dragon-theme`, `crimson-galaxy-theme`, `crimson-drafts`, `crimson-icons`, `crimson-obsidian`, `crimson-grimoire` |
+| **Crimson Initiate** | Free | `crimson-hub`, `crimson-fantasy-armory`, `crimson-galaxy-armory`, `crimson-dragon-theme`, `crimson-galaxy-theme`, `crimson-drafts`, `crimson-icons`, `crimson-obsidian`, `crimson-grimoire` |
 | **Fantasy Table** | $5/month | Everything in Crimson Initiate, plus `crimson-fantasy-generator`, `crimson-shipwright`, `crimson-adaptations`, `crimson-random-items`, `crimson-bag`, `crimson-feats`, `crimson-fantasy-tokens`, `crimson-fantasy-quests`, `crimson-casino` |
-| **Galaxy Table** | $5/month | Everything in Crimson Initiate, plus `crimson-galaxy-armory`, `neon-odyssey-generator`, `crimson-mechanic`, `crimson-rivals`, `crimson-feats`, `crimson-neon-tokens`, `crimson-galaxy-quests`, `crimson-galaxy-adaptations`, `crimson-galaxy-bag` |
+| **Galaxy Table** | $5/month | Everything in Crimson Initiate, plus `neon-odyssey-generator`, `crimson-mechanic`, `crimson-rivals`, `crimson-feats`, `crimson-neon-tokens`, `crimson-galaxy-quests`, `crimson-galaxy-adaptations`, `crimson-galaxy-bag` |
 | **Crimson All-Access** | $10/month | All 26 public modules, every future public module, early access, dev logs and the working notes |
 | **Crimson Architect** | $15/month | All-Access, plus credits, a direct line and your name on something in a release |
 
 `crimson-feats` belongs to both table tiers, so it is delivered once and shared.
 
-Both interface themes and both vault readers are free. Obsidian is free software, so reading
-a vault should not cost anything either: `crimson-obsidian` searches an existing vault and
-`crimson-grimoire` reads one at the table, and `crimson-galaxy-theme` sits next to the free
-`crimson-dragon-theme` as its Galaxy counterpart.
+Both interface themes, both armory sheets and both vault readers are free. Obsidian is free
+software, so reading a vault should not cost anything either: `crimson-obsidian` searches an
+existing vault and `crimson-grimoire` reads one at the table. `crimson-galaxy-theme` sits next
+to the free `crimson-dragon-theme` as its Galaxy counterpart, and `crimson-galaxy-armory` sits
+next to `crimson-fantasy-armory`: same sheet, same inventory pages, the Galaxy skin.
 
 ## Free modules
 
@@ -28,6 +29,7 @@ a vault should not cost anything either: `crimson-obsidian` searches an existing
 | **Crimson Drafts** (`crimson-drafts`) | 0.1.2 | Persistent draft recovery for Crimson builders, Item Creator, and native document editing forms. |
 | **Crimson Dragon — Interface Theme** (`crimson-dragon-theme`) | 1.0.3 | Obsidian, crimson, and hoard-gold skin for the full in-world Foundry interface. |
 | **Crimson Fantasy Armory** (`crimson-fantasy-armory`) | 0.1.9 | A dragon-hoard character sheet for dnd5e: hoard gauge, initiative plate, item pages, rest controls and a toolbox that launches active Crimson modules. |
+| **Crimson Galaxy Armory** (`crimson-galaxy-armory`) | 0.1.4 | The same armory sheet in the Galaxy console skin: character sheet, inventory pages, rest controls and the module toolbox. |
 | **Crimson Galaxy — Interface Theme** (`crimson-galaxy-theme`) | 0.1.0 | Deep-space interface skin with cyan accents, Atkinson Hyperlegible text, and the character sheet, inventory list, device and casino styling it ships with. |
 | **Crimson Core** (`crimson-hub`) | 1.5.4 | Shared Crimson navigation, compatibility helpers, Crimson Garrison support, Crimson Fleet navigation and theme-aware interface styling. The fantasy quest board is a separate paid module. |
 | **Crimson Grimoire** (`crimson-grimoire`) | 0.1.0 | Read a note vault at the table, with a settable vault index path in the module settings. |
@@ -50,7 +52,7 @@ To install by hand instead, download `dist/<module-id>-<version>.zip`, unzip it 
 
 Either way, enable the module in **Manage Modules** in your world.
 
-Only the free armory sheet ships here. Enable **one** armory module per world: every armory sheet registers for character, NPC and vehicle actors, and running two leaves neither as the default.
+Both armory sheets ship here. Enable **one** armory module per world: every armory sheet registers for character, NPC and vehicle actors, and running two leaves neither as the default.
 
 ## Requirements
 

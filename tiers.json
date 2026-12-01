@@ -8,10 +8,11 @@
       "name": "Crimson Initiate",
       "price": 0,
       "public": true,
-      "description": "Free core, both interface themes, starter sheet, vault readers and table utilities.",
+      "description": "Free core, both interface themes, both armory sheets, vault readers and table utilities.",
       "modules": [
         "crimson-hub",
         "crimson-fantasy-armory",
+        "crimson-galaxy-armory",
         "crimson-dragon-theme",
         "crimson-galaxy-theme",
         "crimson-drafts",
@@ -45,7 +46,6 @@
       "public": false,
       "description": "Sci-fi GM toolkit built around the free Crimson Core.",
       "modules": [
-        "crimson-galaxy-armory",
         "neon-odyssey-generator",
         "crimson-mechanic",
         "crimson-rivals",
