@@ -21,7 +21,7 @@ If the vault or `vault.json` is missing, indexing and write-back fail; the reade
 ## Where the vault lives
 
 ```text
-C:\Users\PC-01\AppData\Local\FoundryVTT\Data\obsidian\Neon Odyssey
+C:\Users\<you>\AppData\Local\FoundryVTT\Data\obsidian\Neon Odyssey
 ```
 
 It sits inside Foundry's Data folder, which is what makes the direct parts possible: Foundry can serve the vault's own images, and the module can write new notes straight into it. Obsidian opens it the same way — *Open folder as vault* → that path.
@@ -64,8 +64,8 @@ If the vault is ever moved back outside Foundry's Data folder, the tool falls ba
 ```json
 {
   "vaultName": "Neon Odyssey",
-  "vaultPath": "C:/Users/PC-01/AppData/Local/FoundryVTT/Data/obsidian/Neon Odyssey",
-  "foundryData": "C:/Users/PC-01/AppData/Local/FoundryVTT/Data"
+  "vaultPath": "C:/Users/<you>/AppData/Local/FoundryVTT/Data/obsidian/Neon Odyssey",
+  "foundryData": "C:/Users/<you>/AppData/Local/FoundryVTT/Data"
 }
 ```
 
