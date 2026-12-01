@@ -15,7 +15,7 @@ const SHARE_SETTING = 'crimsonHandouts';
 const TOOLS = [
   { id: 'obsidian', module: 'crimson-obsidian', title: 'Obsidian Vault', icon: 'fa-solid fa-book-atlas', method: 'open' },
   { id: 'bag', module: 'crimson-bag', title: 'Bag O Random Shit', icon: 'fa-solid fa-sack', method: 'open' },
-  { id: 'forge', module: 'crimson-random-items', title: 'Crimson Forge', icon: 'fa-solid fa-dice-d20', method: 'open' },
+  { id: 'forge', module: 'crimson-random-items', title: 'Crimson Crafting', icon: 'fa-solid fa-dice-d20', method: 'open' },
   { id: 'mechanic', module: 'crimson-mechanic', title: 'Vehicle Builder', icon: 'fa-solid fa-rocket', method: 'open' },
   { id: 'feats', module: 'crimson-feats', title: 'Crimson Feats', icon: 'fa-solid fa-fire', method: 'open' },
   { id: 'library', module: 'crimson-feats', title: 'Content Library', icon: 'fa-solid fa-book-open', method: 'library' },
@@ -1132,7 +1132,13 @@ function openArmory(actor = null) {
     ui.notifications.warn('No character armory is available for this user.');
     return null;
   }
-  return target.sheet.render(true);
+  // open() must give an armory even when another sheet holds the default slot.
+  // Any armory copy (this module's or the world's own) is accepted as-is.
+  const current = target.sheet;
+  if (current && /ArmorySheet$/.test(current.constructor.name)) return current.render(true);
+  const existing = [...foundry.applications.instances.values()]
+    .find(app => app instanceof CrimsonArmorySheet && app.document === target);
+  return (existing ?? new CrimsonArmorySheet({ document: target })).render(true);
 }
 
 /** Replace flat white core line art with colour art, and fill in blank images. */
@@ -1273,13 +1279,7 @@ function installFloatingPack() {
   button.style.setProperty('--dr-pack-accent', colors.accent);
   button.style.setProperty('--dr-pack-accent-2', colors.accent2);
   button.innerHTML = `
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d="M8.2 7.2V5.8a3.8 3.8 0 0 1 7.6 0v1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M5.2 8.4h13.6a1.8 1.8 0 0 1 1.8 1.8v7.2a2.4 2.4 0 0 1-2.4 2.4H5.8a2.4 2.4 0 0 1-2.4-2.4v-7.2a1.8 1.8 0 0 1 1.8-1.8Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
-      <path d="M7.5 8.4h9v4.1h-9z" fill="currentColor" opacity=".3"/>
-      <path d="M7.5 15.1h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M9.4 5.2h5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-    </svg>`;
+    <img src="modules/crimson-fantasy-armory/assets/inventory-pack.webp" alt="" draggable="false">`;
   document.body.append(button);
   const start = savedPackPosition();
   let position = placePack(button, start.left, start.top);

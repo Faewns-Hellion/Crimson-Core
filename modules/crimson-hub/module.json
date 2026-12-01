@@ -1,8 +1,9 @@
 {
   "id": "crimson-hub",
   "title": "Crimson Core",
-  "description": "Shared Crimson navigation, compatibility helpers, the Crimson Quest Board, the Crimson Garrison ledger, Crimson Fleet navigation and theme-aware interface styling.",
-  "version": "1.3.1",
+  "description": "Shared Crimson navigation, compatibility helpers, Crimson Fleet navigation and theme-aware interface styling. The Crimson Garrison ledger and the fantasy quest board are separate paid modules.",
+  "version": "1.5.4",
+  "socket": true,
   "compatibility": {
     "minimum": "14",
     "verified": "14.370"
@@ -11,8 +12,6 @@
     "scripts/controls.mjs"
   ],
   "styles": [
-    "styles/core.css",
-    "styles/quest-board.css",
-    "styles/garrison.css"
+    "styles/core.css"
   ]
 }

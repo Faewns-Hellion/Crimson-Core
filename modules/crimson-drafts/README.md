@@ -2,7 +2,7 @@
 
 Local draft recovery for Foundry VTT 14. Enable in Manage Modules on your next launch. Open Drafts from left controls, module settings, or the recovery button on an editing window.
 
-Captures recent visible fields, accessible public application state, source document snapshots, readable code editor text, and readable canvas/SVG visuals. Native document sheets, V1/V2 windows, and unknown module editors have a generic fallback. Crimson Feats, Item Creator, and Crimson Forge have specialized adapters; Forge retains preview swap state too. Item Creator’s prior local recovery copy is imported when newer.
+Captures recent visible fields, accessible public application state, source document snapshots, readable code editor text, and readable canvas/SVG visuals. Native document sheets, V1/V2 windows, and unknown module editors have a generic fallback. Crimson Feats, Item Creator, and Crimson Crafting have specialized adapters; Crimson Crafting retains preview swap state too. Item Creator’s prior local recovery copy is imported when newer.
 
 Changes debounce for 250 ms and closing captures pending edits. IndexedDB retains records per world/user on this browser profile. A small emergency localStorage copy covers the most recent five drafts when quota permits. Reopening a fresh default editor does not overwrite an existing unsaved recovery. Restoring over a different open draft preserves a before-recovery checkpoint. There is no automatic save or document update during generic form restoration. Inspect and export JSON before discarding important recovery copies.
 

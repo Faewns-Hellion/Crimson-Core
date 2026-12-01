@@ -24,7 +24,11 @@ try:
         for path in sorted(source.rglob("*")):
             if not path.is_file():
                 continue
-            if path.name == "LOCK" or path.suffix.lower() in {".zip", ".tmp"}:
+            lowered = path.name.lower()
+            if path.name == "LOCK" or path.suffix.lower() in {".zip", ".tmp", ".orig"}:
+                continue
+            # Local backups (`.bak`, `.bak-20261028`, `.bak2`) must never ship.
+            if ".bak" in lowered or lowered in {".ds_store", "thumbs.db", "desktop.ini"}:
                 continue
             info = zipfile.ZipInfo(
                 (Path(root) / path.relative_to(source)).as_posix(),

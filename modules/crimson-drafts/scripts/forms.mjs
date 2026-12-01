@@ -1,4 +1,6 @@
-export function rootOf(app){return app.element?.[0] || app.element;}
+// ApplicationV2 gives an HTMLElement (often a <form>, where [0] is its first control);
+// v1 apps give a jQuery wrapper.
+export function rootOf(app){const el=app.element;return el instanceof HTMLElement ? el : el?.[0];}
 const secret=key=>/password|secret|access.?token|api.?key|authorization/i.test(key);
 function elements(root){
   if(!root)return [];

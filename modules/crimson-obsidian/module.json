@@ -1,0 +1,32 @@
+{
+  "id": "crimson-obsidian",
+  "title": "Crimson Obsidian",
+  "description": "Read the Neon Odyssey vault at the table: search notes, follow links, turn any note into a journal, and send actors back out as markdown. Requires an existing Obsidian vault and Crimson Core.",
+  "version": "0.4.1",
+  "authors": [
+    {
+      "name": "Local Custom Modules"
+    }
+  ],
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.368"
+  },
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    "styles/obsidian.css"
+  ],
+  "relationships": {
+    "requires": [
+      {
+        "id": "crimson-hub",
+        "type": "module",
+        "compatibility": {
+          "minimum": "1.1.0"
+        }
+      }
+    ]
+  }
+}

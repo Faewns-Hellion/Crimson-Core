@@ -2207,9 +2207,11 @@
 .crimson-fantasy-armory .armory-bio-render em { color: var(--dr-accent-2); }
 
 /* ------------------------------------------------------- floating satchel */
+/* ------------------------------------------------------- floating satchel */
 #dragon-armory-pack {
   --dr-pack-accent: #c8503c;
   --dr-pack-accent-2: #ffb347;
+  --dr-pack-glow: #ffb347;
   position: fixed;
   z-index: 100000 !important;
   display: grid;
@@ -2217,9 +2219,10 @@
   height: 54px;
   place-items: center;
   padding: 0;
-  border: 2px solid var(--dr-pack-accent-2);
+  border: 0;
   border-radius: 50%;
-  background: radial-gradient(circle at 36% 24%, color-mix(in srgb, var(--dr-pack-accent-2) 34%, #2b1310), #120807 72%);
+  background: none;
+  overflow: hidden;
   color: var(--dr-pack-accent-2);
   cursor: grab;
   touch-action: none;
@@ -2227,17 +2230,14 @@
   -webkit-user-select: none;
   box-shadow:
     0 8px 24px #000a,
-    0 0 0 1px #0008,
-    0 0 18px color-mix(in srgb, var(--dr-pack-accent) 45%, transparent);
-  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    0 0 18px color-mix(in srgb, var(--dr-pack-glow) 45%, transparent);
+  transition: transform .15s ease, box-shadow .15s ease;
 }
 #dragon-armory-pack:hover {
-  border-color: #fff0cc;
   transform: translateY(-2px) scale(1.04);
   box-shadow:
     0 10px 28px #000c,
-    0 0 0 1px #ffb347aa,
-    0 0 24px color-mix(in srgb, var(--dr-pack-accent-2) 55%, transparent);
+    0 0 24px color-mix(in srgb, var(--dr-pack-glow) 60%, transparent);
 }
 #dragon-armory-pack.is-dragging {
   cursor: grabbing;
@@ -2248,10 +2248,13 @@
   outline: 2px solid var(--dr-pack-accent-2);
   outline-offset: 3px;
 }
-#dragon-armory-pack svg {
-  width: 28px;
-  height: 28px;
+#dragon-armory-pack img {
+  width: 54px;
+  height: 54px;
   display: block;
+  border-radius: 50%;
+  object-fit: cover;
   pointer-events: none;
-  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--dr-pack-accent-2) 55%, transparent));
+  user-select: none;
+  -webkit-user-drag: none;
 }

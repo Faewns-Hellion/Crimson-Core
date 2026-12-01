@@ -254,46 +254,120 @@ body .chat-message .message-header .message-sender .name-stacked .subtitle {
   padding: 1px 4px;
   align-self: flex-start;
 }
-/* Approved dragon pause artwork. Keep the pause state and caption accessible. */
+/* Pause: the animated idle dragon standing on an ornate "Game Paused" plaque. */
 body #pause {
   top: 50%;
   left: 50%;
-  width: min(480px, 70vw);
+  width: min(520px, 78vw);
   height: auto;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: auto;
   margin: 0;
+  /* Hidden unless Foundry marks it paused. Without this the plaque is always on screen. */
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  font-size: clamp(22px, 3.4vw, 36px);
   transform: translate(-50%, -50%);
   background: transparent;
   animation: none;
 }
 body #pause.paused {
-  display: block;
+  display: flex;
   animation: none;
 }
 body #pause::before {
   content: "";
-  position: absolute;
-  inset: 0;
-  /* Static pause artwork. The baked, pulsing animation was retired; keep the still. */
-  background: url("assets/dragon-pause-static.png") center / contain no-repeat;
+  position: static;
+  display: block;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  /* The dragon's feet sit just above the plaque; its red ground glow falls across the top edge. */
+  margin-bottom: -5%;
+  /* Animated idle dragon (Cethiel, CC0), baked by build-dragon-idle.py. */
+  background: url("assets/dragon-idle-animated.webp") center / contain no-repeat;
   pointer-events: none;
 }
+/* dnd5e wraps the image and caption in a box pinned over the whole figure; flatten it so the caption sits below the dragon. */
 body #pause > div {
+  display: contents;
   animation: none;
 }
 body #pause img {
   display: none;
 }
 body #pause figcaption {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
+  position: relative;
+  inset: auto;
+  flex: none;
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0;
+  /* Extra left padding balances the letter-spacing that trails the last letter. */
+  padding: .06em 1.3em 0 1.6em;
+  overflow: visible;
+  clip-path: none;
   white-space: nowrap;
-  border: 0;
+  font-family: "Modesto Condensed", "Palatino Linotype", "Book Antiqua", serif;
+  font-size: 1em;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: #fff2dd;
+  text-shadow: 0 0 14px #ef5268, 0 2px 2px #000;
+  background:
+    radial-gradient(ellipse 70% 120% at 50% 0%, #7a1f31 0%, transparent 70%),
+    linear-gradient(140deg, #3f131e, #160d14 72%);
+  background-clip: border-box, border-box;
+  /* Gold double frame with filigree corners and ruby studs. */
+  border: .66em solid transparent;
+  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f9e2a6'/%3E%3Cstop offset='.5' stop-color='%23b8863b'/%3E%3Cstop offset='1' stop-color='%23f6d58a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='3' y='3' width='114' height='114' rx='10' fill='none' stroke='url%28%23g%29' stroke-width='2.6'/%3E%3Crect x='9.5' y='9.5' width='101' height='101' rx='5' fill='none' stroke='%238a5a1e' stroke-width='1.1'/%3E%3Cg%3E%3Cpath d='M3 32V13Q3 3 13 3H32' stroke='%23f9e2a6' stroke-width='4.5' fill='none'/%3E%3Cpath d='M15 32C15 21 21 15 32 15' stroke='%23d9ad68' stroke-width='1.6' fill='none'/%3E%3Cpath d='M12.5 18l5.5-5.5 5.5 5.5-5.5 5.5z' fill='%23c81e35' stroke='%23f9e2a6' stroke-width='1.1'/%3E%3C/g%3E%3Cg transform='translate%28120 0%29 scale%28-1 1%29'%3E%3Cpath d='M3 32V13Q3 3 13 3H32' stroke='%23f9e2a6' stroke-width='4.5' fill='none'/%3E%3Cpath d='M15 32C15 21 21 15 32 15' stroke='%23d9ad68' stroke-width='1.6' fill='none'/%3E%3Cpath d='M12.5 18l5.5-5.5 5.5 5.5-5.5 5.5z' fill='%23c81e35' stroke='%23f9e2a6' stroke-width='1.1'/%3E%3C/g%3E%3Cg transform='translate%280 120%29 scale%281 -1%29'%3E%3Cpath d='M3 32V13Q3 3 13 3H32' stroke='%23f9e2a6' stroke-width='4.5' fill='none'/%3E%3Cpath d='M15 32C15 21 21 15 32 15' stroke='%23d9ad68' stroke-width='1.6' fill='none'/%3E%3Cpath d='M12.5 18l5.5-5.5 5.5 5.5-5.5 5.5z' fill='%23c81e35' stroke='%23f9e2a6' stroke-width='1.1'/%3E%3C/g%3E%3Cg transform='translate%28120 120%29 scale%28-1 -1%29'%3E%3Cpath d='M3 32V13Q3 3 13 3H32' stroke='%23f9e2a6' stroke-width='4.5' fill='none'/%3E%3Cpath d='M15 32C15 21 21 15 32 15' stroke='%23d9ad68' stroke-width='1.6' fill='none'/%3E%3Cpath d='M12.5 18l5.5-5.5 5.5 5.5-5.5 5.5z' fill='%23c81e35' stroke='%23f9e2a6' stroke-width='1.1'/%3E%3C/g%3E%3C/svg%3E") 36 / .66em / .14em stretch;
+  border-radius: .3em;
+  box-shadow: 0 12px 38px #0009, 0 0 30px #dc263b59;
+  animation: crimson-pause-plaque 2.673s ease-in-out infinite;
+}
+/* Ruby-and-gold finials on each end of the plaque. */
+body #pause figcaption::before,
+body #pause figcaption::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 2.6em;
+  height: 1.3em;
+  margin: 0;
+  transform: translateY(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f9e2a6'/%3E%3Cstop offset='.5' stop-color='%23b8863b'/%3E%3Cstop offset='1' stop-color='%23f6d58a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 20L52 14.5V25.5Z' fill='url%28%23g%29'/%3E%3Cpath d='M51 12C39 0 22 4 27 13C30 18 37 16 35 11M51 28C39 40 22 36 27 27C30 22 37 24 35 29' stroke='%23e3bb72' stroke-width='1.9' fill='none' stroke-linecap='round'/%3E%3Cpath d='M64 5L79 20 64 35 49 20Z' fill='%23c81e35' stroke='%23f9e2a6' stroke-width='2'/%3E%3Cpath d='M64 10L73 20H64Z' fill='%23ff9d9d' opacity='.65'/%3E%3C/svg%3E") center / contain no-repeat;
+  box-shadow: none;
+  filter: drop-shadow(0 0 6px #ff6a3c99);
+}
+body #pause figcaption::before {
+  left: -2.7em;
+}
+body #pause figcaption::after {
+  right: -2.7em;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f9e2a6'/%3E%3Cstop offset='.5' stop-color='%23b8863b'/%3E%3Cstop offset='1' stop-color='%23f6d58a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='translate%2880 0%29 scale%28-1 1%29'%3E%3Cpath d='M0 20L52 14.5V25.5Z' fill='url%28%23g%29'/%3E%3Cpath d='M51 12C39 0 22 4 27 13C30 18 37 16 35 11M51 28C39 40 22 36 27 27C30 22 37 24 35 29' stroke='%23e3bb72' stroke-width='1.9' fill='none' stroke-linecap='round'/%3E%3Cpath d='M64 5L79 20 64 35 49 20Z' fill='%23c81e35' stroke='%23f9e2a6' stroke-width='2'/%3E%3Cpath d='M64 10L73 20H64Z' fill='%23ff9d9d' opacity='.65'/%3E%3C/g%3E%3C/svg%3E");
+}
+/* Pendant hanging beneath the plaque. */
+body #pause::after {
+  content: "";
+  flex: none;
+  width: 5.2em;
+  height: 1.2em;
+  margin-top: -.14em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f9e2a6'/%3E%3Cstop offset='.5' stop-color='%23b8863b'/%3E%3Cstop offset='1' stop-color='%23f6d58a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M57 8C40 8 28 3 4 5C28 9 42 15 57 14Z' fill='url%28%23g%29'/%3E%3Cpath d='M50 17C40 22 32 20 34 16' stroke='%23e3bb72' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3Cg transform='translate%28140 0%29 scale%28-1 1%29'%3E%3Cpath d='M57 8C40 8 28 3 4 5C28 9 42 15 57 14Z' fill='url%28%23g%29'/%3E%3Cpath d='M50 17C40 22 32 20 34 16' stroke='%23e3bb72' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/g%3E%3Cpath d='M70 1L81 13 70 30 59 13Z' fill='%23c81e35' stroke='%23f9e2a6' stroke-width='1.8'/%3E%3Cpath d='M70 5L77 13H70Z' fill='%23ff9d9d' opacity='.65'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 0 6px #ff6a3c99);
+  pointer-events: none;
+}
+@keyframes crimson-pause-plaque {
+  0%, 100% { box-shadow: 0 12px 38px #0009, 0 0 22px #dc263b40; text-shadow: 0 0 10px #ef5268b0, 0 2px 2px #000; }
+  50% { box-shadow: 0 12px 38px #0009, 0 0 42px #dc263b8c; text-shadow: 0 0 18px #ff6677, 0 2px 2px #000; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body #pause figcaption { animation: none; }
+  body #pause::before { background-image: url("assets/dragon-idle-static.png"); }
 }
 /* Paused: crimson perimeter with moving tongues of fire and rising embers. */
 body.mld-paused {
@@ -472,4 +546,11 @@ body .augur-nexus .nexus-themed-surface button:is(.active, [aria-pressed="true"]
 body .augur-nexus .nexus-themed-surface button:focus-visible {
   outline: 2px solid var(--nexus-accent-primary, #713544);
   outline-offset: 2px;
+}
+
+/* Reduced motion: show the still frame of the idle dragon. */
+@media (prefers-reduced-motion: reduce) {
+  body #pause::before {
+    background-image: url("assets/dragon-idle-static.png");
+  }
 }

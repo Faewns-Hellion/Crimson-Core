@@ -1,0 +1,32 @@
+{
+  "id": "crimson-grimoire",
+  "title": "Crimson Grimoire",
+  "description": "Read a fantasy vault at the table: search notes, follow links, turn any note into a journal, and send actors back out as markdown. Point it at your own index in module settings. Requires Crimson Core; Obsidian the program is optional.",
+  "version": "0.1.0",
+  "authors": [
+    {
+      "name": "Local Custom Modules"
+    }
+  ],
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.368"
+  },
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    "styles/obsidian.css"
+  ],
+  "relationships": {
+    "requires": [
+      {
+        "id": "crimson-hub",
+        "type": "module",
+        "compatibility": {
+          "minimum": "1.1.0"
+        }
+      }
+    ]
+  }
+}

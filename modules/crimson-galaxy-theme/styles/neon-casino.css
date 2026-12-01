@@ -1,0 +1,526 @@
+/* Crimson Casino — neon parlour styles. Static chrome, animated pieces only
+   while a hand, roll or spin is on the table. */
+
+.neon-casino {
+  --ncas-cyan: #60e5f2;
+  --ncas-pink: #ef83d6;
+  --ncas-violet: #b2a3e6;
+  --ncas-green: #7ee0b8;
+  --ncas-ink: #0b1020;
+  --ncas-panel: #131a2d;
+  --ncas-line: #33425f;
+}
+
+.neon-casino .window-content {
+  padding: 0;
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(96, 229, 242, 0.16), transparent 55%),
+    radial-gradient(ellipse at 110% 110%, rgba(239, 131, 214, 0.12), transparent 50%),
+    linear-gradient(160deg, #111a2d, #0b1020 70%);
+  color: #e3edf7;
+}
+
+.neon-casino .ncas-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 18px 20px 20px;
+  overflow-y: auto;
+}
+
+.neon-casino .ncas-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(96, 229, 242, 0.28);
+}
+
+.neon-casino .ncas-eyebrow {
+  margin: 0 0 4px;
+  font-size: 10px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ncas-cyan);
+}
+
+.neon-casino .ncas-head h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  color: #f4fbff;
+  text-shadow: 0 0 18px rgba(96, 229, 242, 0.35);
+}
+
+.neon-casino .ncas-lede {
+  max-width: 62ch;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #a9bdd4;
+}
+
+.neon-casino .ncas-bank {
+  flex: none;
+  min-width: 150px;
+  padding: 9px 12px;
+  text-align: right;
+  border: 1px solid rgba(239, 131, 214, 0.45);
+  border-radius: 8px;
+  background: linear-gradient(150deg, rgba(239, 131, 214, 0.12), rgba(11, 16, 32, 0.6));
+  box-shadow: inset 0 0 20px rgba(239, 131, 214, 0.08);
+}
+
+.neon-casino .ncas-bank-label {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--ncas-pink);
+}
+
+.neon-casino .ncas-bank strong {
+  display: block;
+  font-size: 22px;
+  line-height: 1.15;
+  color: #fff;
+}
+
+.neon-casino .ncas-bank small {
+  display: block;
+  font-size: 10px;
+  color: #9fb2c9;
+}
+
+.neon-casino .ncas-toolbar {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 110px auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.neon-casino .ncas-toolbar label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: #8fa2bb;
+}
+
+.neon-casino .ncas-toolbar select,
+.neon-casino .ncas-toolbar input {
+  min-height: 32px;
+  padding: 4px 8px;
+  color: #e5effb;
+  background: #10182a;
+  border: 1px solid var(--ncas-line);
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.neon-casino .ncas-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.neon-casino .ncas-chips button {
+  min-width: 48px;
+  min-height: 30px;
+  padding: 0 8px;
+  color: var(--ncas-cyan);
+  background: rgba(96, 229, 242, 0.08);
+  border: 1px solid rgba(96, 229, 242, 0.35);
+  border-radius: 999px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.neon-casino .ncas-chips button:hover {
+  background: rgba(96, 229, 242, 0.18);
+  box-shadow: 0 0 14px rgba(96, 229, 242, 0.25);
+}
+
+.neon-casino .ncas-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(96, 229, 242, 0.2);
+}
+
+.neon-casino .ncas-tab {
+  padding: 7px 14px;
+  color: #9fb2c9;
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom: 2px solid transparent;
+  border-radius: 6px 6px 0 0;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+}
+
+.neon-casino .ncas-tab:hover { color: #e5f5ff; }
+
+.neon-casino .ncas-tab.is-active {
+  color: #fff;
+  border-color: rgba(96, 229, 242, 0.35);
+  border-bottom-color: var(--ncas-cyan);
+  background: rgba(96, 229, 242, 0.08);
+  box-shadow: 0 0 18px rgba(96, 229, 242, 0.12);
+}
+
+.neon-casino .ncas-game { flex: 1; }
+
+.neon-casino .ncas-board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-height: 380px;
+  padding: 18px;
+  border: 1px solid var(--ncas-line);
+  border-radius: 10px;
+  background:
+    linear-gradient(180deg, rgba(24, 33, 55, 0.85), rgba(11, 16, 32, 0.92)),
+    repeating-linear-gradient(0deg, rgba(96, 229, 242, 0.035) 0 1px, transparent 1px 4px);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.45);
+}
+
+.neon-casino .ncas-board h2 {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.24em;
+  color: var(--ncas-cyan);
+}
+
+.neon-casino .ncas-rules,
+.neon-casino .ncas-lede {
+  text-shadow: none;
+}
+
+.neon-casino .ncas-rules {
+  max-width: 60ch;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #9fb2c9;
+  text-align: center;
+}
+
+.neon-casino .ncas-hand { width: 100%; }
+
+.neon-casino .ncas-hand h2 {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: #9fb2c9;
+}
+
+.neon-casino .ncas-hand h2 span {
+  color: var(--ncas-pink);
+  letter-spacing: 0.1em;
+}
+
+.neon-casino .ncas-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 120px;
+  padding: 4px 2px;
+}
+
+.neon-casino .ncas-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 76px;
+  height: 108px;
+  padding: 8px;
+  box-sizing: border-box;
+  border: 1px solid rgba(96, 229, 242, 0.5);
+  border-radius: 8px;
+  background: linear-gradient(160deg, #1b2742, #0f1729);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 0 18px rgba(96, 229, 242, 0.06);
+  animation: ncas-deal 420ms cubic-bezier(0.2, 0.8, 0.25, 1) both;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+
+.neon-casino .ncas-card-rank {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  color: #f4fbff;
+}
+
+.neon-casino .ncas-card-suit {
+  align-self: flex-end;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.neon-casino .suit-pink { border-color: rgba(239, 131, 214, 0.6); }
+.neon-casino .suit-pink .ncas-card-suit { color: var(--ncas-pink); }
+.neon-casino .suit-violet { border-color: rgba(178, 163, 230, 0.6); }
+.neon-casino .suit-violet .ncas-card-suit { color: var(--ncas-violet); }
+.neon-casino .suit-cyan { border-color: rgba(96, 229, 242, 0.6); }
+.neon-casino .suit-cyan .ncas-card-suit { color: var(--ncas-cyan); }
+.neon-casino .suit-green { border-color: rgba(126, 224, 184, 0.6); }
+.neon-casino .suit-green .ncas-card-suit { color: var(--ncas-green); }
+
+.neon-casino .ncas-card.is-hidden {
+  align-items: center;
+  justify-content: center;
+  background:
+    repeating-linear-gradient(45deg, rgba(96, 229, 242, 0.09) 0 6px, transparent 6px 12px),
+    linear-gradient(160deg, #223052, #101a2e);
+  border-style: dashed;
+}
+
+.neon-casino .ncas-card-back {
+  font-size: 34px;
+  color: var(--ncas-cyan);
+  text-shadow: 0 0 16px rgba(96, 229, 242, 0.6);
+}
+
+.neon-casino .ncas-table-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.neon-casino .ncas-table-line span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(96, 229, 242, 0.5), transparent);
+}
+
+.neon-casino .ncas-table-line em {
+  font-size: 10px;
+  font-style: normal;
+  letter-spacing: 0.3em;
+  color: rgba(96, 229, 242, 0.75);
+}
+
+.neon-casino .ncas-message {
+  min-height: 20px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #cfe3f5;
+  text-align: center;
+}
+
+.neon-casino .ncas-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.neon-casino .ncas-actions button,
+.neon-casino .ncas-primary {
+  min-height: 34px;
+  padding: 0 18px;
+  color: #06121a;
+  background: linear-gradient(160deg, var(--ncas-cyan), #4fb8d8);
+  border: 1px solid rgba(96, 229, 242, 0.8);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(96, 229, 242, 0.22);
+}
+
+.neon-casino .ncas-actions button:hover {
+  filter: brightness(1.12);
+  box-shadow: 0 0 26px rgba(96, 229, 242, 0.4);
+}
+
+.neon-casino .ncas-actions button:disabled {
+  opacity: 0.45;
+  cursor: default;
+  box-shadow: none;
+}
+
+.neon-casino .ncas-dice {
+  display: flex;
+  gap: 18px;
+  padding: 14px 0;
+}
+
+.neon-casino .ncas-die {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 4px;
+  width: 82px;
+  height: 82px;
+  padding: 10px;
+  box-sizing: border-box;
+  border: 1px solid rgba(96, 229, 242, 0.55);
+  border-radius: 14px;
+  background: linear-gradient(155deg, #223052, #0e1728);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), inset 0 0 18px rgba(96, 229, 242, 0.12);
+  animation: ncas-tumble 620ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+.neon-casino .ncas-die.is-glitch {
+  border-color: rgba(239, 131, 214, 0.8);
+  box-shadow: 0 0 26px rgba(239, 131, 214, 0.4), inset 0 0 18px rgba(239, 131, 214, 0.18);
+}
+
+.neon-casino .ncas-die.is-idle {
+  opacity: 0.35;
+  animation: none;
+}
+
+.neon-casino .ncas-pip {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.neon-casino .ncas-pip.is-on {
+  background: var(--ncas-cyan);
+  box-shadow: 0 0 10px rgba(96, 229, 242, 0.75);
+}
+
+.neon-casino .ncas-die.is-glitch .ncas-pip.is-on {
+  background: var(--ncas-pink);
+  box-shadow: 0 0 10px rgba(239, 131, 214, 0.75);
+}
+
+.neon-casino .ncas-readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.neon-casino .ncas-readout div {
+  min-width: 94px;
+  padding: 7px 12px;
+  text-align: center;
+  border: 1px solid var(--ncas-line);
+  border-radius: 7px;
+  background: rgba(96, 229, 242, 0.05);
+}
+
+.neon-casino .ncas-readout span {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: #8fa2bb;
+}
+
+.neon-casino .ncas-readout strong {
+  font-size: 17px;
+  color: var(--ncas-cyan);
+}
+
+.neon-casino .ncas-reels {
+  display: flex;
+  gap: 14px;
+  padding: 14px 0;
+}
+
+.neon-casino .ncas-reel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 118px;
+  overflow: hidden;
+  border: 1px solid rgba(239, 131, 214, 0.5);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #1b2742, #0d1626);
+  box-shadow: inset 0 0 24px rgba(239, 131, 214, 0.08);
+}
+
+.neon-casino .ncas-reel-symbol {
+  font-size: 52px;
+  line-height: 1;
+  color: var(--ncas-pink);
+  text-shadow: 0 0 22px rgba(239, 131, 214, 0.5);
+}
+
+.neon-casino .ncas-reels.is-spinning .ncas-reel-symbol {
+  animation: ncas-blur 120ms linear infinite alternate;
+}
+
+.neon-casino .ncas-reels.is-spinning .ncas-reel {
+  box-shadow: inset 0 0 30px rgba(239, 131, 214, 0.22), 0 0 16px rgba(239, 131, 214, 0.18);
+}
+
+@keyframes ncas-deal {
+  from { opacity: 0; transform: translateY(-22px) rotate(-7deg) scale(0.92); }
+  to { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+}
+
+@keyframes ncas-tumble {
+  0% { opacity: 0; transform: translateY(-26px) rotate(-120deg) scale(0.7); }
+  55% { opacity: 1; transform: translateY(4px) rotate(8deg) scale(1.04); }
+  100% { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+}
+
+@keyframes ncas-blur {
+  from { transform: translateY(-4px) scale(1.04); opacity: 0.65; filter: blur(1px); }
+  to { transform: translateY(4px) scale(0.96); opacity: 1; filter: blur(0); }
+}
+
+@media (max-width: 720px) {
+  .neon-casino .ncas-toolbar { grid-template-columns: 1fr 100px; }
+  .neon-casino .ncas-chips { grid-column: 1 / -1; }
+  .neon-casino .ncas-head { flex-direction: column; }
+  .neon-casino .ncas-bank { align-self: stretch; text-align: left; }
+}
+
+/* Public chat result cards. These are outside the application window, so they
+   use their own neon panel instead of the .neon-casino window styles. */
+.neon-casino-chat {
+  margin: 4px 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(96, 229, 242, 0.38);
+  border-left: 3px solid #60e5f2;
+  border-radius: 7px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(239, 131, 214, 0.12), transparent 58%),
+    linear-gradient(155deg, #16223a, #0b1020 72%);
+  color: #e3edf7;
+  box-shadow: inset 0 0 18px rgba(96, 229, 242, 0.06);
+}
+
+.neon-casino-chat p { margin: 0 0 4px; line-height: 1.4; }
+.neon-casino-chat p:last-child { margin-bottom: 0; }
+
+.neon-casino-chat .ncas-chat-kicker {
+  color: #60e5f2;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.neon-casino-chat .ncas-chat-result {
+  color: #f4fbff;
+  font-size: 13px;
+}
+
+.neon-casino-chat .ncas-chat-result strong {
+  color: #ef83d6;
+}
+
+.neon-casino-chat .ncas-chat-meta {
+  color: #9fb2c9;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}

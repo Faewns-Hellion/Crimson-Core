@@ -1,0 +1,983 @@
+/* Neon Odyssey — dark character sheet skin.
+   The printable sheet's hard black geometry, chamfers, section tabs, diamond
+   badges and wordmark, rebuilt as a dark space panel. Hot magenta, cyan and
+   violet are the functional accents; there is no white paper surface.
+   Scoped to character sheets only so the rest of the neon UI stays intact. */
+
+body.neon-odyssey .dnd5e2.actor.character,
+body.neon-odyssey .dnd5e2.actor.character :is(
+  .window-content,
+  .sheet-header,
+  .sheet-body,
+  .sheet-navigation,
+  .sidebar,
+  .main-content
+) {
+  --sheet-paper: #0b1220;
+  --sheet-card: #121b2d;
+  --sheet-panel: #162136;
+  --sheet-ink: #060a12;
+  --sheet-text: #e9f4ff;
+  --sheet-text-dim: #a7bdd5;
+  --sheet-text-muted: #7f97b3;
+  --sheet-line: #30425d;
+  --sheet-line-bright: #4b6484;
+  --sheet-gray: #182338;
+  --sheet-gray-strong: #26344c;
+  --sheet-pink: #ff3d9a;
+  --sheet-pink-bright: #ff83c5;
+  --sheet-cyan: #5ee7f2;
+  --sheet-violet: #9a7be6;
+  color-scheme: dark;
+
+  --dnd5e-color-parchment: var(--sheet-paper);
+  --dnd5e-background-parchment: var(--sheet-paper);
+  --dnd5e-color-card: var(--sheet-card);
+  --dnd5e-background-card: var(--sheet-card);
+  --dnd5e-color-gold: var(--sheet-pink);
+  --dnd5e-color-black: var(--sheet-ink);
+  --dnd5e-color-dark: var(--sheet-ink);
+  --dnd5e-color-light: var(--sheet-text);
+  --dnd5e-color-beige: var(--sheet-text);
+  --dnd5e-color-tan: var(--sheet-gray-strong);
+  --dnd5e-color-table-border: var(--sheet-line);
+  --dnd5e-color-table-row-odd: var(--sheet-card);
+  --dnd5e-color-table-row-even: var(--sheet-gray);
+  --dnd5e-color-blue-white: var(--sheet-cyan);
+  --proficiency-cycle-enabled-color: var(--sheet-pink);
+  --proficiency-cycle-disabled-color: var(--sheet-text-dim);
+  --filigree-background-color: var(--sheet-card);
+  --filigree-border-color: var(--sheet-line-bright);
+  --filigree-drop-shadow: 4px 4px 0 rgba(0, 0, 0, 0.78);
+
+  --color-text-primary: var(--sheet-text);
+  --color-text-title: var(--sheet-text);
+  --color-text-secondary: var(--sheet-text-dim);
+  --color-text-subtle: var(--sheet-text-muted);
+  --color-border: var(--sheet-line);
+  --color-border-light-primary: var(--sheet-line);
+  --color-border-highlight: var(--sheet-pink);
+  --color-shadow-primary: rgba(255, 61, 154, 0.32);
+}
+
+/* The global neon theme sets dark parchment/card values on these inner regions.
+   This more specific rule keeps the sheet's dark palette consistent. */
+body.neon-odyssey .dnd5e2.actor.character :is(
+  .sheet-header,
+  .sheet-body,
+  .sheet-navigation,
+  .sidebar,
+  .main-content
+) {
+  --dnd5e-color-parchment: var(--sheet-paper);
+  --dnd5e-background-parchment: var(--sheet-paper);
+  --dnd5e-color-card: var(--sheet-card);
+  --dnd5e-background-card: var(--sheet-card);
+  --color-text-primary: var(--sheet-text);
+  --color-text-title: var(--sheet-text);
+  --color-text-secondary: var(--sheet-text-dim);
+  --color-text-subtle: var(--sheet-text-muted);
+}
+
+/* ---------- window frame and dark panel ---------- */
+
+body.neon-odyssey .dnd5e2.actor.character .window-header {
+  background: var(--sheet-ink) !important;
+  border-bottom: 3px solid var(--sheet-pink) !important;
+  color: var(--sheet-text) !important;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .window-title {
+  color: var(--sheet-text) !important;
+  font-family: "Atkinson Hyperlegible Next", "Roboto Condensed", "Arial Narrow", sans-serif;
+  font-style: italic;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  text-shadow: none;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .window-header :is(button, a) {
+  color: var(--sheet-text) !important;
+  border-color: transparent !important;
+  background: transparent !important;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .window-header :is(button, a):hover {
+  color: var(--sheet-pink-bright) !important;
+  border-color: var(--sheet-pink) !important;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .window-content {
+  position: relative;
+  background:
+    linear-gradient(115deg, transparent 0 93%, rgba(255, 61, 154, 0.08) 93% 100%),
+    linear-gradient(115deg, transparent 0 88%, rgba(94, 231, 242, 0.04) 88% 90%, transparent 90% 100%),
+    radial-gradient(circle at 84% 4%, rgba(255, 61, 154, 0.10), transparent 31%),
+    linear-gradient(135deg, #0e1b30 0%, #0b1220 48%, #1b1229 100%) !important;
+  color: var(--sheet-text);
+  border-bottom: 10px solid var(--sheet-ink);
+  box-shadow: inset 0 0 0 2px var(--sheet-line-bright);
+}
+
+body.neon-odyssey .dnd5e2.actor.character .window-content::before {
+  content: none !important;
+  background: none !important;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .sheet-body {
+  background: transparent;
+  color: var(--sheet-text);
+}
+
+body.neon-odyssey .dnd5e2.actor.character filigree-box {
+  display: block;
+}
+
+/* ---------- header: dark panel, pink keyline ---------- */
+
+body.neon-odyssey .dnd5e2.actor.character .sheet-header {
+  position: relative;
+  z-index: 13;
+  background-color: var(--sheet-card);
+  background-image: repeating-linear-gradient(
+    115deg,
+    rgba(233, 244, 255, 0.08) 0 5px,
+    transparent 5px 18px
+  );
+  background-repeat: no-repeat;
+  background-position: right top;
+  background-size: 148px 100%;
+  border-bottom: 3px solid var(--sheet-line);
+  box-shadow: inset 0 -5px 0 var(--sheet-pink);
+}
+
+/* The grid centres the name against the level badge. A little top padding
+   drops the name and class just enough to clear the window edge. */
+body.neon-odyssey .dnd5e2.actor.character .sheet-header > .left {
+  padding-top: 10px;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .sheet-header .document-name {
+  font-family: "Atkinson Hyperlegible Next", "Roboto Condensed", "Arial Narrow", sans-serif;
+  font-style: italic;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+  color: var(--sheet-text) !important;
+  -webkit-text-fill-color: var(--sheet-text);
+}
+
+body.neon-odyssey .dnd5e2.actor.character .sheet-header .class {
+  font-family: "Atkinson Hyperlegible Next", "Roboto Condensed", "Arial Narrow", sans-serif;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--sheet-text-muted) !important;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .level-badge {
+  background: var(--sheet-ink) !important;
+  color: var(--sheet-pink-bright) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  font-family: "Atkinson Hyperlegible Next", "Roboto Condensed", "Arial Narrow", sans-serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: 22px;
+  line-height: 1;
+  filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.45));
+}
+
+body.neon-odyssey .dnd5e2.actor.character .xp-label {
+  color: var(--sheet-text-dim);
+}
+
+body.neon-odyssey .dnd5e2.actor.character .xp-bar {
+  background: var(--sheet-gray-strong);
+  border: 1px solid var(--sheet-line);
+  border-radius: 0;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .xp-bar::before {
+  background: var(--sheet-pink);
+}
+
+body.neon-odyssey .dnd5e2.actor.character .sheet-header input[name="name"] {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 2px solid var(--sheet-line-bright) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: var(--sheet-text) !important;
+  font-family: "Atkinson Hyperlegible Next", "Roboto Condensed", "Arial Narrow", sans-serif;
+  font-style: italic;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .sheet-header input[name="name"]:focus {
+  border-bottom-color: var(--sheet-pink) !important;
+  box-shadow: 0 3px 0 rgba(255, 61, 154, 0.20) !important;
+}
+
+/* ---------- ability scores: black plates, cyan data ---------- */
+
+body.neon-odyssey .dnd5e2.actor.character .ability-scores {
+  background: transparent;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .ability-score {
+  background: var(--sheet-ink) !important;
+  color: var(--sheet-text) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: polygon(13px 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%, 0 13px);
+  box-shadow: inset 0 3px 0 var(--sheet-pink);
+  filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.40));
+}
+
+body.neon-odyssey .dnd5e2.actor.character .ability-score .label {
+  color: var(--sheet-cyan) !important;
+  font-family: "Atkinson Hyperlegible Next", "Roboto Condensed", "Arial Narrow", sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .ability-score .mod,
+body.neon-odyssey .dnd5e2.actor.character .ability-score .score,
+body.neon-odyssey .dnd5e2.actor.character .ability-score .mod > button {
+  color: var(--sheet-text) !important;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .ability-score .score > input {
+  color: var(--sheet-text) !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .ability-score .score > input:focus {
+  border: 1px solid var(--sheet-cyan) !important;
+  box-shadow: 0 0 0 2px rgba(94, 231, 242, 0.18) !important;
+}
+
+/* ---------- sidebar cards ---------- */
+
+body.neon-odyssey .dnd5e2.actor.character .sidebar .card {
+  background: var(--sheet-card) !important;
+  border: 2px solid var(--sheet-line-bright);
+  border-radius: 0;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.72);
+}
+
+body.neon-odyssey .dnd5e2.actor.character .sidebar .portrait img {
+  border: 3px solid var(--sheet-line-bright);
+  border-radius: 0;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .sidebar .ac-badge {
+  background: var(--sheet-ink) !important;
+  color: var(--sheet-cyan) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+body.neon-odyssey .dnd5e2.actor.character .sidebar .ac-badge :is(div, button, i) {
+  color: var(--sheet-cyan) !important;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .sidebar :is(.lozenge, .meter-group) {
+  border-color: var(--sheet-line);
+}
+
+/* ---------- tabs: black bar, magenta active plate ---------- */
+
+body.neon-odyssey .dnd5e2.actor.character nav.tabs {
+  background: var(--sheet-ink) !important;
+  border: 0 !important;
+  padding: 0 8px;
+  gap: 3px;
+}
+
+body.neon-odyssey .dnd5e2.actor.character nav.tabs .item {
+  color: var(--sheet-text) !important;
+  border: 0 !important;
+  font-family: "Atkinson Hyperlegible Next", "Roboto Condensed", "Arial Narrow", sans-serif;
+  font-style: italic;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  text-shadow: none !important;
+}
+
+body.neon-odyssey .dnd5e2.actor.character nav.tabs .item:hover {
+  color: var(--sheet-pink-bright) !important;
+}
+
+body.neon-odyssey .dnd5e2.actor.character nav.tabs .item.active {
+  background: var(--sheet-pink) !important;
+  color: var(--sheet-ink) !important;
+  clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+  box-shadow: inset 0 -4px 0 var(--sheet-cyan);
+}
+
+/* Character sheets use a 41px icon rail outside the sheet, not the horizontal
+   tab bar. The horizontal padding above squeezes that rail and clips its
+   icons, so the vertical rail gets its own fixed geometry and plate. */
+body.neon-odyssey .dnd5e2.actor.character.vertical-tabs nav.tabs {
+  width: 41px;
+  padding: 0;
+  gap: 0;
+  background: var(--sheet-ink) !important;
+  border: 1px solid var(--sheet-pink) !important;
+  border-right: 0 !important;
+}
+
+body.neon-odyssey .dnd5e2.actor.character.vertical-tabs nav.tabs.tabs-right {
+  border-right: 1px solid var(--sheet-pink) !important;
+  border-left: 0 !important;
+}
+
+body.neon-odyssey .dnd5e2.actor.character.vertical-tabs nav.tabs > .item {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  margin: 5px;
+  border-radius: 0;
+  clip-path: none;
+  background: transparent !important;
+  color: var(--sheet-pink-bright) !important;
+  --icon-fill: var(--sheet-pink-bright);
+}
+
+body.neon-odyssey .dnd5e2.actor.character.vertical-tabs nav.tabs > .item:is(.active, :hover, :focus-visible) {
+  background: var(--sheet-pink) !important;
+  color: var(--sheet-ink) !important;
+  --icon-fill: var(--sheet-ink);
+  box-shadow: inset 0 0 0 1px var(--sheet-cyan);
+  clip-path: none;
+}
+
+body.neon-odyssey .dnd5e2.actor.character.vertical-tabs nav.tabs > .item:is(.active, :hover, :focus-visible) i {
+  color: var(--sheet-ink) !important;
+}
+
+/* The currency module paints two absolutely positioned musical notes onto the
+   purse. On the character sheet the lower note lands on the currency-manager
+   coin button, leaving two overlapping icons. Keep the neon Note glyph, drop
+   the floating decorations, and reserve room for the amount beside it. */
+body.neon-odyssey .dnd5e2.actor.character section.currency::before,
+body.neon-odyssey .dnd5e2.actor.character section.currency::after {
+  content: none !important;
+  display: none !important;
+  animation: none !important;
+}
+
+body.neon-odyssey .dnd5e2.actor.character section.currency {
+  align-items: center;
+  gap: 10px;
+  overflow: visible;
+}
+
+body.neon-odyssey .dnd5e2.actor.character section.currency > button[data-action="currency"] {
+  flex: 0 0 30px;
+  width: 30px;
+  min-width: 30px;
+  margin: 0;
+}
+
+body.neon-odyssey .dnd5e2.actor.character section.currency > label {
+  display: flex;
+  align-items: center;
+}
+
+body.neon-odyssey .dnd5e2.actor.character section.currency input[name="system.currency.gp"] {
+  max-width: 92px;
+  padding-left: 30px !important;
+}
+
+/* ---------- panels and section bars ---------- */
+
+body.neon-odyssey .dnd5e2.actor.character :is(.card, .panel, .items-section) {
+  background: var(--sheet-card);
+  border: 2px solid var(--sheet-line-bright);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.72);
+}
+
+body.neon-odyssey .dnd5e2.actor.character :is(
+  .items-header,
+  .items-section .items-header,
+  .panel-title,
+  .card-header
+) {
+  background: var(--sheet-ink) !important;
+  color: var(--sheet-text) !important;
+  border: 0 !important;
+  border-left: 6px solid var(--sheet-pink) !important;
+  border-radius: 0 !important;
+  clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 100%, 0 100%);
+  font-family: "Atkinson Hyperlegible Next", "Roboto Condensed", "Arial Narrow", sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding-left: 14px;
+  padding-right: 18px;
+}
+
+body.neon-odyssey .dnd5e2.actor.character :is(
+  .items-header .item-name,
+  .items-header .item-detail,
+  .items-header h3,
+  .items-header h4
+) {
+  color: var(--sheet-text) !important;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* filigree-box uses a shadow-root backdrop, so its light-DOM h3 gets the bar. */
+body.neon-odyssey .dnd5e2.actor.character filigree-box > h3 {
+  margin: 0 12px;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  background: var(--sheet-ink) !important;
+  color: var(--sheet-text) !important;
+  border: 0 !important;
+  border-left: 6px solid var(--sheet-pink) !important;
+  clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 100%, 0 100%);
+  font-family: "Atkinson Hyperlegible Next", "Roboto Condensed", "Arial Narrow", sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+body.neon-odyssey .dnd5e2.actor.character filigree-box > h3 > i,
+body.neon-odyssey .dnd5e2.actor.character filigree-box > h3 > span {
+  color: var(--sheet-text) !important;
+}
+
+/* ---------- lists and rows ---------- */
+
+body.neon-odyssey .dnd5e2.actor.character :is(.items-list .item, .item-row) {
+  border-bottom: 1px solid var(--sheet-line);
+  border-radius: 0;
+}
+
+body.neon-odyssey .dnd5e2.actor.character :is(.items-list .item, .item-row):nth-child(even) {
+  background: var(--sheet-gray);
+}
+
+body.neon-odyssey .dnd5e2.actor.character :is(.items-list .item, .item-row):hover {
+  box-shadow: inset 3px 0 0 var(--sheet-pink);
+}
+
+body.neon-odyssey .dnd5e2.actor.character .items-list .item:last-child {
+  border-bottom: 0;
+}
+
+body.neon-odyssey .dnd5e2.actor.character :is(.items-list .item-name h4, .item-row .item-name h4) {
+  font-family: "Atkinson Hyperlegible Next", "Roboto Condensed", "Arial Narrow", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--sheet-text) !important;
+}
+
+/* ---------- skill, save, and tool rows ---------- */
+
+body.neon-odyssey .dnd5e2.actor.character :is(.skills, .tools, .saves) > ul > li {
+  border-bottom-color: var(--sheet-line);
+}
+
+body.neon-odyssey .dnd5e2.actor.character :is(.skills, .tools, .saves) proficiency-cycle {
+  width: 17px;
+  height: 17px;
+}
+
+body.neon-odyssey .dnd5e2.actor.character :is(.skills, .tools, .saves) .name {
+  color: var(--sheet-text);
+  font-family: "Atkinson Hyperlegible Next", "Roboto Condensed", "Arial Narrow", sans-serif;
+  font-weight: 600;
+}
+
+body.neon-odyssey .dnd5e2.actor.character :is(.skills, .tools, .saves) .name:hover {
+  color: var(--sheet-pink-bright);
+}
+
+body.neon-odyssey .dnd5e2.actor.character :is(.skills, .tools, .saves) .ability {
+  color: var(--sheet-violet);
+  font-weight: 700;
+}
+
+/* ---------- pills and controls ---------- */
+
+body.neon-odyssey .dnd5e2.actor.character .pill,
+body.neon-odyssey .dnd5e2.actor.character .pill-lg {
+  background: var(--sheet-panel) !important;
+  border: 2px solid var(--sheet-line) !important;
+  border-radius: 0 !important;
+  color: var(--sheet-text) !important;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.32);
+}
+
+body.neon-odyssey .dnd5e2.actor.character :is(.pill, .pill-lg):hover {
+  border-color: var(--sheet-pink) !important;
+  color: var(--sheet-pink-bright) !important;
+}
+
+body.neon-odyssey .dnd5e2.actor.character :is(button, .button, [role="button"]) {
+  border-radius: 0 !important;
+  border: 2px solid var(--sheet-line) !important;
+  background: var(--sheet-panel) !important;
+  color: var(--sheet-text) !important;
+  font-family: "Atkinson Hyperlegible Next", "Roboto Condensed", "Arial Narrow", sans-serif;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  text-shadow: none !important;
+  box-shadow: none !important;
+}
+
+body.neon-odyssey .dnd5e2.actor.character :is(button, .button, [role="button"]):hover {
+  background: var(--sheet-pink) !important;
+  color: var(--sheet-ink) !important;
+  border-color: var(--sheet-pink) !important;
+}
+
+body.neon-odyssey .dnd5e2.actor.character :is(button, .button, [role="button"]):focus-visible {
+  outline: 2px solid var(--sheet-cyan);
+  outline-offset: 2px;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .sheet-header .sheet-header-buttons button {
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--sheet-text) !important;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .sheet-header .sheet-header-buttons button:hover {
+  background: var(--sheet-ink) !important;
+  color: var(--sheet-pink-bright) !important;
+}
+
+/* ---------- inputs (currency keeps its existing neon treatment) ---------- */
+
+body.neon-odyssey .dnd5e2.actor.character input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([name^="system.currency"]) {
+  background: var(--sheet-panel) !important;
+  color: var(--sheet-text) !important;
+  border: 1px solid var(--sheet-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+body.neon-odyssey .dnd5e2.actor.character input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([name^="system.currency"]):focus {
+  border-color: var(--sheet-pink) !important;
+  box-shadow: 0 0 0 2px rgba(255, 61, 154, 0.16) !important;
+  outline: none;
+}
+
+body.neon-odyssey .dnd5e2.actor.character :is(select, textarea) {
+  background: var(--sheet-panel) !important;
+  color: var(--sheet-text) !important;
+  border: 1px solid var(--sheet-line) !important;
+  border-radius: 0 !important;
+}
+
+body.neon-odyssey .dnd5e2.actor.character :is(select, textarea):focus {
+  border-color: var(--sheet-pink) !important;
+  outline: 1px solid var(--sheet-pink);
+}
+
+body.neon-odyssey .dnd5e2.actor.character :is(input[type="checkbox"], input[type="radio"], input[type="range"]) {
+  accent-color: var(--sheet-pink);
+}
+
+/* ---------- prose and editors ---------- */
+
+body.neon-odyssey .dnd5e2.actor.character .sheet-body :is(h1, h2, h3) {
+  color: var(--sheet-text);
+  border-color: var(--sheet-line);
+  font-family: "Atkinson Hyperlegible Next", "Roboto Condensed", "Arial Narrow", sans-serif;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .sheet-body :is(.editor, .editor-content) {
+  background: var(--sheet-panel);
+  color: var(--sheet-text);
+  border-color: var(--sheet-line);
+}
+
+body.neon-odyssey .dnd5e2.actor.character .sheet-body a.content-link,
+body.neon-odyssey .dnd5e2.actor.character .sheet-body a.inline-roll {
+  background: var(--sheet-gray-strong);
+  border-color: var(--sheet-line);
+  color: var(--sheet-text);
+}
+
+body.neon-odyssey .dnd5e2.actor.character .sheet-body a.content-link:hover,
+body.neon-odyssey .dnd5e2.actor.character .sheet-body a.inline-roll:hover {
+  background: var(--sheet-pink);
+  border-color: var(--sheet-pink);
+  color: var(--sheet-ink);
+}
+
+/* ---------- scrollbar ---------- */
+
+body.neon-odyssey .dnd5e2.actor.character ::-webkit-scrollbar-thumb {
+  background: var(--sheet-line-bright);
+  border-radius: 0;
+}
+
+body.neon-odyssey .dnd5e2.actor.character ::-webkit-scrollbar-thumb:hover {
+  background: var(--sheet-pink);
+}
+
+body.neon-odyssey .dnd5e2.actor.character ::-webkit-scrollbar-track {
+  background: var(--sheet-ink);
+}
+
+/* --------------------------------------------------------------------------
+   Printable-sheet reshaping
+   The playtest sheet is built from a hard-edged header band, a row of angled
+   ability plates, banner-topped panels and a reserved footer mark. The native
+   sheet keeps its own data and actions; these rules only change its geometry.
+   -------------------------------------------------------------------------- */
+
+/* Header: label line, class eyebrow, and large chevrons behind the right side. */
+body.neon-odyssey .dnd5e2.actor.character .sheet-header::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 210px;
+  background:
+    linear-gradient(115deg, transparent 0 28%, rgba(255, 61, 154, 0.16) 28% 34%, transparent 34% 48%,
+      rgba(94, 231, 242, 0.10) 48% 52%, transparent 52% 66%, rgba(154, 123, 230, 0.12) 66% 70%, transparent 70%),
+    linear-gradient(115deg, transparent 0 82%, rgba(233, 244, 255, 0.06) 82% 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .sheet-header > .left,
+body.neon-odyssey .dnd5e2.actor.character .sheet-header > .right {
+  position: relative;
+  z-index: 1;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .sheet-header > .left {
+  position: relative;
+  padding-top: 22px;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .sheet-header > .left::before {
+  content: "CHARACTER NAME";
+  position: absolute;
+  top: 4px;
+  left: 3rem;
+  color: var(--sheet-text-muted);
+  font-family: "Atkinson Hyperlegible Next", "Roboto Condensed", "Arial Narrow", sans-serif;
+  font-size: 9px;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .sheet-header .class::before {
+  content: "CLASS // ";
+  color: var(--sheet-violet);
+  letter-spacing: 0.12em;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .sheet-header .level-badge {
+  position: relative;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .sheet-header .level-badge::before {
+  content: "LEVEL";
+  position: absolute;
+  top: -17px;
+  right: 0;
+  color: var(--sheet-text-muted);
+  font-size: 8px;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+}
+
+/* Ability scores: one staggered row of angled plates, like the six playtest strips.
+   The native part floats over the sheet from its root, so it needs its own top
+   offset once the built-in padding is removed. */
+/* The rail is absolutely positioned. Anchor it to the sheet itself: without a
+   positioned sheet the offset resolves against the window and the plates land
+   on the header, covering its buttons and the notes row. */
+body.neon-odyssey .dnd5e2.actor.character {
+  position: relative;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .ability-scores {
+  top: var(--dnd5e-sheet-header-height);
+  left: calc(var(--dnd5e-sheet-sidebar-width) + 18px);
+  right: 14px;
+  z-index: 12;
+  padding: 6px 0 12px;
+  background: var(--sheet-paper) !important;
+  border-bottom: 1px solid var(--sheet-line);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+/* The rail is out of flow over a scrolling body, so it needs its own opaque
+   backing and a stack above the tabs; otherwise scrolled rows paint over the
+   plates. Plates keep their own clicks. */
+body.neon-odyssey .dnd5e2.actor.character .ability-scores .ability-score {
+  pointer-events: auto;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .ability-scores .rows {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(58px, 1fr));
+  grid-auto-rows: 70px;
+  gap: 6px;
+  width: auto !important;
+  min-height: 70px;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .ability-scores .rows > .top,
+body.neon-odyssey .dnd5e2.actor.character .ability-scores .rows > .bottom {
+  display: contents;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .ability-scores .ability-score,
+body.neon-odyssey .dnd5e2.actor.character .ability-scores .ability-score.flipped {
+  width: auto;
+  height: 70px !important;
+  min-width: 0;
+  padding: 6px 2px !important;
+  gap: 1px;
+  justify-content: space-between;
+  background: var(--sheet-panel) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  box-shadow: inset 0 0 0 2px var(--sheet-line-bright), inset 0 4px 0 var(--sheet-pink);
+  filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.55));
+}
+
+body.neon-odyssey .dnd5e2.actor.character .ability-scores .ability-score::before {
+  background: none !important;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .ability-scores .ability-score.flipped::before {
+  transform: none !important;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .ability-scores .rows > .top > .ability-score:nth-child(2),
+body.neon-odyssey .dnd5e2.actor.character .ability-scores .rows > .bottom > .ability-score:nth-child(1),
+body.neon-odyssey .dnd5e2.actor.character .ability-scores .rows > .bottom > .ability-score:nth-child(3) {
+  transform: translateY(6px);
+}
+
+body.neon-odyssey .dnd5e2.actor.character .ability-scores .ability-score .label {
+  color: var(--sheet-cyan) !important;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .ability-scores .ability-score .mod {
+  font-size: 17px;
+  line-height: 1;
+  color: var(--sheet-text) !important;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .ability-scores .ability-score .score,
+body.neon-odyssey .dnd5e2.actor.character .ability-scores .ability-score .score > input {
+  width: 46px;
+  height: 20px;
+  margin: 0 !important;
+  padding: 2px 4px !important;
+}
+
+/* The native flipped plates move the score first; keep every plate reading
+   label, modifier, score so the row scans as one strip. */
+body.neon-odyssey .dnd5e2.actor.character .ability-scores .ability-score.flipped .score {
+  order: 0;
+}
+
+body.neon-odyssey .dnd5e2.actor.character.tab-details .tab-body {
+  padding-top: 104px;
+}
+
+/* Vitals card: the AC and three vitals become diamonds instead of soft lozenges. */
+body.neon-odyssey .dnd5e2.actor.character .sheet-body .sidebar .card {
+  border: 2px solid var(--sheet-line-bright);
+  border-radius: 0;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.72);
+}
+
+body.neon-odyssey .dnd5e2.actor.character .sheet-body .sidebar .card .ac-badge {
+  width: 62px;
+  height: 62px;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  box-shadow: inset 0 0 0 2px var(--sheet-line-bright);
+}
+
+body.neon-odyssey .dnd5e2.actor.character .sheet-body .sidebar .card .stats .lozenges {
+  gap: 8px;
+  padding: 0 0.5rem;
+  margin-top: 8px;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .sheet-body .sidebar .card .stats .lozenges .lozenge,
+body.neon-odyssey .dnd5e2.actor.character .sheet-body .sidebar .card .stats .lozenges .lozenge:nth-child(2) {
+  width: 61px;
+  height: 61px;
+  margin-top: 0;
+  padding: 8px 3px;
+  background: var(--sheet-ink) !important;
+  background-image: none !important;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  box-shadow: inset 0 0 0 2px var(--sheet-line-bright);
+}
+
+body.neon-odyssey .dnd5e2.actor.character .sheet-body .sidebar .card .stats .lozenges .lozenge .value {
+  font-size: 18px;
+  line-height: 1;
+  color: var(--sheet-text) !important;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .sheet-body .sidebar .card .stats .lozenges .lozenge .label {
+  font-size: 8px;
+  letter-spacing: 0.05em;
+  color: var(--sheet-cyan) !important;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .sheet-body .sidebar .favorites > h3 {
+  background: var(--sheet-ink);
+  border-left: 6px solid var(--sheet-pink);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 100%, 0 100%);
+  padding-left: 10px;
+}
+
+/* Details panels: hard plates with banner headings, rather than floating cards. */
+body.neon-odyssey .dnd5e2.actor.character .sheet-body .tab[data-tab="details"] .left > filigree-box,
+body.neon-odyssey .dnd5e2.actor.character .sheet-body .tab[data-tab="details"] .right > .top > filigree-box {
+  background: var(--sheet-card);
+  border: 2px solid var(--sheet-line-bright);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.72);
+}
+
+body.neon-odyssey .dnd5e2.actor.character .sheet-body .tab[data-tab="details"] .left > filigree-box.skills {
+  flex: 1;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .sheet-body .tab[data-tab="details"] .left,
+body.neon-odyssey .dnd5e2.actor.character .sheet-body .tab[data-tab="details"] .right {
+  gap: 10px;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .sheet-body .tab[data-tab="details"] .right .pills-lg {
+  padding: 8px;
+  background: var(--sheet-card);
+  border: 2px solid var(--sheet-line-bright);
+}
+
+/* Banners: both ends get the playtest sheet's clipped-corner silhouette. */
+body.neon-odyssey .dnd5e2.actor.character :is(
+  .items-header,
+  .items-section .items-header,
+  .panel-title,
+  .card-header
+) {
+  clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 50%, calc(100% - 15px) 100%, 0 100%);
+}
+
+body.neon-odyssey .dnd5e2.actor.character filigree-box > h3 {
+  clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 100%, 0 100%);
+}
+
+/* Spell page: one broad spellcasting board with a banner, matching page three. */
+body.neon-odyssey .dnd5e2.actor.character .tab[data-tab="spells"] .top {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  padding: 28px 8px 8px;
+  background: var(--sheet-ink);
+  border: 2px solid var(--sheet-line-bright);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.72);
+}
+
+body.neon-odyssey .dnd5e2.actor.character .tab[data-tab="spells"] .top::before {
+  content: "SPELLCASTING";
+  position: absolute;
+  top: 7px;
+  left: 12px;
+  color: var(--sheet-text);
+  font-family: "Atkinson Hyperlegible Next", "Roboto Condensed", "Arial Narrow", sans-serif;
+  font-size: 11px;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .tab[data-tab="spells"] .top .card.spellcasting {
+  width: auto;
+  flex: 1 1 180px;
+  background: var(--sheet-card);
+  border: 1px solid var(--sheet-line);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .tab[data-tab="spells"] .top .card.spellcasting .header {
+  background: var(--sheet-panel);
+  border-bottom: 1px solid var(--sheet-line);
+}
+
+/* Inventory ledger: strong outer plates and compact headers. */
+body.neon-odyssey .dnd5e2.actor.character .tab[data-tab="inventory"] .encumbrance,
+body.neon-odyssey .dnd5e2.actor.character .tab[data-tab="inventory"] .containers:has(.container) {
+  background: var(--sheet-card);
+  border: 2px solid var(--sheet-line-bright);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.72);
+}
+
+/* Footer: a reserved band, so the wordmark never sits over the last row. */
+body.neon-odyssey .dnd5e2.actor.character .sheet-body .main-content {
+  bottom: 50px;
+}
+
+body.neon-odyssey .dnd5e2.actor.character .sheet-body::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  left: 10px;
+  height: 32px;
+  background:
+    linear-gradient(115deg, transparent 0 76%, rgba(255, 61, 154, 0.28) 76% 79%, transparent 79% 82%,
+      rgba(94, 231, 242, 0.22) 82% 84%, transparent 84%),
+    url("assets/neon-wordmark.png") no-repeat right center / auto 26px;
+  border-top: 2px solid var(--sheet-line-bright);
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 4;
+}

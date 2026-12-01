@@ -28,16 +28,16 @@ test('disabled modules have no buttons and existing module APIs are dispatched',
   assert.deepEqual(calls,[['crimson-feats','library']]);
 });
 
-test('Crimson Garrison joins the core toolbar when the hub is active',()=>{
-  const game=makeGame();game.modules.set('crimson-hub',{active:true});
+test('Crimson Garrison joins the core toolbar only when its own module is active',()=>{
+  const game=makeGame();game.modules.set('crimson-garrison',{active:true});
   const calls=[];const tools=buildTools(game,d=>calls.push([d.module,d.method]));
   assert.equal(tools.garrison.title,'Crimson Garrison');
   assert.equal(tools.garrison.icon,'fa-solid fa-shield-halved');
   tools.garrison.onChange();
-  assert.deepEqual(calls,[['crimson-hub','openGarrison']]);
+  assert.deepEqual(calls,[['crimson-garrison','open']]);
 });
 
-test('Crimson Fleet is a player-facing Neon tool when the generator is active',()=>{
+test('Crimson Fleet is a player-facing Galaxy tool when the generator is active',()=>{
   const game=makeGame({isGM:false,role:1});game.modules.set('neon-odyssey-generator',{active:true});
   const calls=[];const tools=buildTools(game,d=>calls.push([d.module,d.method]));
   assert.equal(tools.fleet.title,'Crimson Fleet');
@@ -57,4 +57,21 @@ test('Galaxy Forge joins Crimson Core for GMs and stays hidden for players',()=>
   game.user={isGM:false,role:1};assert.equal(buildTools(game,()=>{}).galaxy,undefined);
   game.user={isGM:true,role:4};game.modules.get('neon-odyssey-generator').active=false;
   assert.equal(buildTools(game,()=>{}).galaxy,undefined);
+});
+
+test('Both token browsers join Crimson Core for GMs only',()=>{
+  const game=makeGame();
+  game.modules.set('crimson-fantasy-tokens',{active:true});
+  game.modules.set('crimson-neon-tokens',{active:true});
+  const calls=[];const tools=buildTools(game,d=>calls.push([d.module,d.method]));
+  assert.equal(tools.fantasyTokens.title,'Crimson Fantasy Tokens');
+  assert.equal(tools.fantasyTokens.icon,'fa-solid fa-dragon');
+  assert.equal(tools.neonTokens.title,'Crimson Galaxy Tokens');
+  assert.equal(tools.neonTokens.icon,'fa-solid fa-user-astronaut');
+  tools.fantasyTokens.onChange();tools.neonTokens.onChange();
+  assert.deepEqual(calls,[['crimson-fantasy-tokens','open'],['crimson-neon-tokens','open']]);
+  game.user={isGM:false,role:1};
+  const player=buildTools(game,()=>{});
+  assert.equal(player.fantasyTokens,undefined);
+  assert.equal(player.neonTokens,undefined);
 });

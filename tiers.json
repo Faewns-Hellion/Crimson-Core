@@ -8,13 +8,16 @@
       "name": "Crimson Initiate",
       "price": 0,
       "public": true,
-      "description": "Free core, starter sheet, theme and table utilities.",
+      "description": "Free core, both interface themes, starter sheet, vault readers and table utilities.",
       "modules": [
         "crimson-hub",
         "crimson-fantasy-armory",
         "crimson-dragon-theme",
+        "crimson-galaxy-theme",
         "crimson-drafts",
-        "crimson-icons"
+        "crimson-icons",
+        "crimson-obsidian",
+        "crimson-grimoire"
       ]
     },
     {
@@ -30,7 +33,9 @@
         "crimson-random-items",
         "crimson-bag",
         "crimson-feats",
-        "crimson-fantasy-tokens"
+        "crimson-fantasy-tokens",
+        "crimson-fantasy-quests",
+        "crimson-casino"
       ]
     },
     {
@@ -44,8 +49,11 @@
         "neon-odyssey-generator",
         "crimson-mechanic",
         "crimson-rivals",
-        "crimson-obsidian",
-        "crimson-feats"
+        "crimson-feats",
+        "crimson-neon-tokens",
+        "crimson-galaxy-quests",
+        "crimson-galaxy-adaptations",
+        "crimson-galaxy-bag"
       ]
     },
     {
@@ -53,7 +61,7 @@
       "name": "Crimson All-Access",
       "price": 10,
       "public": false,
-      "description": "Every public module, all future public modules, early access, dev logs and votes.",
+      "description": "Every public module, all future public modules, early access and dev logs.",
       "modules": [
         "crimson-adaptations",
         "crimson-bag",
@@ -63,6 +71,7 @@
         "crimson-fantasy-generator",
         "crimson-feats",
         "crimson-galaxy-armory",
+        "crimson-garrison",
         "crimson-hub",
         "crimson-icons",
         "crimson-mechanic",
@@ -71,15 +80,23 @@
         "crimson-rivals",
         "crimson-shipwright",
         "neon-odyssey-generator",
-        "crimson-fantasy-tokens"
+        "crimson-fantasy-tokens",
+        "crimson-neon-tokens",
+        "crimson-fantasy-quests",
+        "crimson-galaxy-quests",
+        "crimson-galaxy-theme",
+        "crimson-galaxy-adaptations",
+        "crimson-galaxy-bag",
+        "crimson-casino",
+        "crimson-grimoire"
       ]
     },
     {
       "id": "architect",
       "name": "Crimson Architect",
-      "price": 20,
+      "price": 15,
       "public": false,
-      "description": "All-Access plus priority requests, setup help and credits.",
+      "description": "All-Access plus setup help and credits.",
       "modules": [
         "crimson-adaptations",
         "crimson-bag",
@@ -89,6 +106,7 @@
         "crimson-fantasy-generator",
         "crimson-feats",
         "crimson-galaxy-armory",
+        "crimson-garrison",
         "crimson-hub",
         "crimson-icons",
         "crimson-mechanic",
@@ -97,7 +115,15 @@
         "crimson-rivals",
         "crimson-shipwright",
         "neon-odyssey-generator",
-        "crimson-fantasy-tokens"
+        "crimson-fantasy-tokens",
+        "crimson-neon-tokens",
+        "crimson-fantasy-quests",
+        "crimson-galaxy-quests",
+        "crimson-galaxy-theme",
+        "crimson-galaxy-adaptations",
+        "crimson-galaxy-bag",
+        "crimson-casino",
+        "crimson-grimoire"
       ]
     }
   ]

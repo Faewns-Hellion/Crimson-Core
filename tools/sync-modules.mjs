@@ -32,6 +32,7 @@ const ZIP_HELPER = join(ROOT, 'tools', 'zip-module.py');
 
 const SKIP_NAMES = new Set(['.git', '.DS_Store', 'LOCK', 'Thumbs.db', 'node_modules']);
 const SKIP_EXTENSIONS = ['.tmp', '.zip'];
+const SKIP_MARKERS = ['.bak', '.orig'];
 
 function usage(message) {
   if (message) console.error(`\n${message}`);
@@ -61,7 +62,9 @@ mkdirSync(distRoot, { recursive: true });
 function isSkipped(sourcePath) {
   const name = basename(sourcePath);
   if (SKIP_NAMES.has(name)) return true;
-  return SKIP_EXTENSIONS.some((extension) => name.toLowerCase().endsWith(extension));
+  const lower = name.toLowerCase();
+  if (SKIP_MARKERS.some((marker) => lower.includes(marker))) return true;
+  return SKIP_EXTENSIONS.some((extension) => lower.endsWith(extension));
 }
 
 function copyModule(id) {

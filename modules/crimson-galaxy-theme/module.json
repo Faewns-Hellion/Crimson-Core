@@ -1,0 +1,21 @@
+{
+  "id": "crimson-galaxy-theme",
+  "title": "Crimson Galaxy — Interface Theme",
+  "description": "The Crimson Galaxies skin for the whole Foundry interface: Atkinson Hyperlegible text, deep-space panels, cyan accents, character-sheet, device and casino styling. The Galaxy counterpart to the Crimson Dragon theme.",
+  "version": "0.1.0",
+  "authors": [
+    {
+      "name": "Local Custom Modules"
+    }
+  ],
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.370"
+  },
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    "styles/neon-odyssey.css"
+  ]
+}

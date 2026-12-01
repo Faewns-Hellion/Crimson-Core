@@ -1,0 +1,825 @@
+@import url("neon-character-sheet.css");
+@import url("neon-device.css");
+@import url("neon-casino.css");
+/* Atkinson Hyperlegible Next is the table's reading face. The files ship with
+   the world in worlds/neon-odyssey/fonts/, so no outside font service is used. */
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/atkinson-regular.woff2") format("woff2");}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:italic;font-weight:400;font-display:swap;src:url("fonts/atkinson-italic.woff2") format("woff2");}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/atkinson-bold.woff2") format("woff2");}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:italic;font-weight:700;font-display:swap;src:url("fonts/atkinson-bolditalic.woff2") format("woff2");}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:800 900;font-display:swap;src:url("fonts/atkinson-extrabold.woff2") format("woff2");}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:italic;font-weight:800 900;font-display:swap;src:url("fonts/atkinson-extrabolditalic.woff2") format("woff2");}
+/* Font variables are re-declared on themed windows, so set them there too, and
+   replace the dnd5e system's own heading and body faces. */
+body.neon-odyssey.theme-scifi,
+body.neon-odyssey.theme-scifi :is(.application,.app,.themed,.theme-dark,.theme-light,.theme-fantasy,.theme-scifi,.hm-dialog,.spell-book,.journal-entry-content,.editor-content,.dnd5e2){
+  --font-body:"Atkinson Hyperlegible Next","Signika",sans-serif;
+  --font-blockquote:"Atkinson Hyperlegible Next","Signika",sans-serif;
+  --dnd5e-font-modesto:"Atkinson Hyperlegible Next","Signika",sans-serif;
+  --dnd5e-font-roboto:"Atkinson Hyperlegible Next","Signika",sans-serif;
+  --dnd5e-font-roboto-condensed:"Atkinson Hyperlegible Next","Signika",sans-serif;
+  --dnd5e-font-roboto-slab:"Atkinson Hyperlegible Next","Signika",sans-serif;
+  --font-primary:"Atkinson Hyperlegible Next","Signika",sans-serif;
+  --font-sans:"Atkinson Hyperlegible Next","Signika",sans-serif;
+  --font-serif:"Atkinson Hyperlegible Next","Signika",sans-serif;
+  --font-h1:"Atkinson Hyperlegible Next","Signika",sans-serif;
+  --font-h2:"Atkinson Hyperlegible Next","Signika",sans-serif;
+  --font-h3:"Atkinson Hyperlegible Next","Signika",sans-serif;
+  --font-h4:"Atkinson Hyperlegible Next","Signika",sans-serif;
+  --font-h5:"Atkinson Hyperlegible Next","Signika",sans-serif;
+  --font-h6:"Atkinson Hyperlegible Next","Signika",sans-serif;
+}
+body.neon-odyssey.theme-scifi,
+body.neon-odyssey.theme-scifi :is(.application,.app,.hm-dialog,.spell-book),
+body.neon-odyssey.theme-scifi :is(button,input,select,textarea,label,a):not([class*="fa-"],.fa,.fas,.far,.fab,.fal,.fad,.fat) {
+  font-family:"Atkinson Hyperlegible Next","Signika",sans-serif;
+}
+/* Font Awesome 7 (Foundry 14.370) puts its font on the icon element itself, so a
+   button or link that IS the icon must keep the icon font or it shows empty boxes. */
+/* Everything else that names its own face (window titles, sheet headings, module
+   panels) is pulled onto Atkinson too. Icon fonts and code stay as they are. */
+body.neon-odyssey.theme-scifi :is(h1,h2,h3,h4,h5,h6,p,span,div,li,td,th,dt,dd,legend,summary,strong,em,time,blockquote,figcaption,header,footer,nav,section,article,option):not([class*="fa-"],.fa,.fas,.far,.fab,.fal,.fad,.fat,[class*="icon"],[class*="material"],[class*="mono"],code,pre,kbd,samp,code *,pre *) {
+  font-family:"Atkinson Hyperlegible Next","Signika",sans-serif;
+}
+/* Neon Odyssey: a static overlay on Foundry's native sci-fi theme.
+   No animated backgrounds, filters, blur, canvas effects, webfonts or frame loops. */
+body.neon-odyssey.theme-scifi,
+body.neon-odyssey.theme-scifi :is(.application,.app,.themed,.theme-dark,.theme-light,.theme-fantasy,.theme-scifi,.hm-dialog,.spell-book) {
+  color-scheme:dark;
+  --color-warm-1:#60e5f2; --color-warm-2:#5b4b99; --color-warm-3:#24223d;
+  --color-cool-3:#2c2b4c; --color-cool-4:#171b2c; --color-cool-5:#0b1020;
+  --color-cool-5-25:#0b102040; --color-cool-5-50:#0b102080;
+  --color-cool-5-75:#0b1020bf; --color-cool-5-90:#0b1020f5;
+  --color-text-primary:#e3edf7; --color-text-emphatic:#f5fbff;
+  --color-text-secondary:#bacbdd; --color-text-subtle:#8fa2bb;
+  --color-text-hyperlink:#83e7ef; --color-text-selection:#fff;
+  --color-text-selection-bg:#654b8b; --color-border:#40546e;
+  --color-border-highlight:#67dce8; --color-border-highlight-alt:#ef83d6;
+  --color-shadow-primary:#44a8c0; --color-shadow-highlight:#b975d0;
+  --color-header-background:#1b2340; --background:#111829f7;
+  --color-tabs-border:#475b79; --color-fieldset-border:#3b4d67;
+  --color-form-label:#d9e6f1; --color-form-label-hover:#fff;
+  --color-form-hint:#9eb0c8; --color-form-hint-hover:#d9e6f1;
+  --color-select-option-bg:#151d31; --color-data-border:#3b4d67;
+  --color-data-background:#171f34; --color-scrollbar:#605484;
+  --button-background-color:#26304c; --button-border-color:#556485;
+  --button-text-color:#e5f5ff; --button-hover-background-color:#354360;
+  --button-hover-border-color:#69dce5; --button-hover-text-color:#fff;
+  --button-focus-outline-color:#ed8cda;
+  --input-background-color:#10182a; --input-border-color:#42536e;
+  --input-text-color:#e5effb; --input-placeholder-color:#859bb4;
+  --input-focus-outline-color:#69dce5;
+  --checkbox-checked-color:#75e0e8; --checkbox-background-color:#18213a;
+  --color-text-dark-primary:#e3edf7; --color-text-dark-secondary:#bacbdd;
+  --color-text-dark-header:#f5fbff; --color-text-dark-inactive:#8fa2bb;
+  --color-border-light-primary:#40546e; --color-border-light-secondary:#354660;
+  --color-border-dark:#40546e;
+  --dnd5e-color-gold:#b2a3e6; --dnd5e-color-parchment:#182137;
+  --dnd5e-color-card:#182137;
+}
+body.neon-odyssey.theme-scifi :is(.application,.app,.hm-dialog,.spell-book) {
+  background:linear-gradient(135deg,#20233d,#111a2c 70%);
+  border:1px solid #4a6580; border-radius:7px;
+  box-shadow:0 7px 22px #0007,inset 0 1px #69e0ea26;
+  color:#e3edf7;
+}
+body.neon-odyssey.theme-scifi :is(.application,.app,.hm-dialog,.spell-book) .window-header {
+  background:linear-gradient(105deg,#172c40,#303050 65%,#442d4d);
+  border-bottom:1px solid #79dbe6; color:#effcff;
+  border-radius:6px 6px 0 0;
+}
+body.neon-odyssey.theme-scifi :is(.application,.app,.hm-dialog,.spell-book) .window-title {
+  color:#eefaff; letter-spacing:.035em;
+  text-shadow:0 0 5px #62d9e344;
+}
+body.neon-odyssey.theme-scifi :is(.application,.app,.hm-dialog,.spell-book) .window-content {
+  background:linear-gradient(135deg,#192137fa,#111a2cfc); color:#e3edf7;
+}
+body.neon-odyssey.theme-scifi :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea) {
+  background-color:#10182a; color:#e5effb; border-color:#42536e;
+}
+body.neon-odyssey.theme-scifi select option {background:#151d31;color:#e5effb;}
+body.neon-odyssey.theme-scifi :is(button,.button):not(:disabled):hover {
+  border-color:#74dfe7; box-shadow:0 0 5px #67dce828;
+}
+body.neon-odyssey.theme-scifi :is(button,a,input,select,textarea):focus-visible {
+  outline:2px solid #ea8bd7; outline-offset:2px;
+}
+body.neon-odyssey.theme-scifi :is(#sidebar,.sidebar-tab,.directory,.chat-sidebar) {
+  --background:#111829f7; color:#dce9f5;
+}
+body.neon-odyssey.theme-scifi #sidebar {border-left:1px solid #466783;}
+body.neon-odyssey.theme-scifi :is(.directory .folder-header,.directory-list .folder-header) {
+  background:linear-gradient(100deg,#20364b,#302b46);color:#e9f7ff;
+}
+body.neon-odyssey.theme-scifi :is(.directory-item,.document,.folder-header):hover {color:#a5f3f5;}
+body.neon-odyssey.theme-scifi .chat-message {
+  background:#172136; color:#deebf6; border-color:#485a76;
+}
+body.neon-odyssey.theme-scifi .chat-message :is(.message-header,.message-sender,.message-metadata) {color:#b9cbdf;}
+body.neon-odyssey.theme-scifi .chat-message :is(.dice-total,.dice-formula) {background:#101a2c;color:#e5f6ff;border-color:#415a73;}
+body.neon-odyssey.theme-scifi :is(.tabs [data-tab].active,.tabs .item.active) {
+  color:#a2f0f4; border-bottom-color:#ed8cda; text-shadow:none;
+}
+body.neon-odyssey.theme-scifi :is(.dnd5e2,.dnd5e) :is(.sheet-header,.sheet-body,.sheet-navigation,.sidebar,.main-content) {
+  --dnd5e-color-parchment:#182137; --dnd5e-color-card:#182137;
+}
+body.neon-odyssey.theme-scifi :is(.journal-entry-content,.journal-page-content,.journal-entry-pages,.journal-sidebar) {
+  background-color:#152036;color:#dce9f5;
+}
+body.neon-odyssey.theme-scifi :is(.journal-entry-content,.journal-page-content) :is(h1,h2,h3,h4) {color:#a1e9f0;}
+body.neon-odyssey.theme-scifi table tr:nth-child(even) {background-color:#a9b7e20a;}
+body.neon-odyssey.theme-scifi :is(#hotbar .macro,#scene-navigation .scene) {background-color:#17243a;border-color:#486781;}
+body.neon-odyssey.theme-scifi :is(#hotbar .macro:hover,#scene-navigation .scene.view) {border-color:#8cdae3;}
+/* Atlas/Hero Mancer keep their layout and use a matching restrained accent. */
+body.neon-odyssey.theme-scifi :is(.hero-mancer,.atlas,.hm-wizard,[id^="hero-mancer"]) {
+  --atlas-color-primary:#77dce7; --atlas-color-accent:#d58bd8;
+  --hero-mancer-color-primary:#77dce7 !important; --hero-mancer-color-accent:#d58bd8 !important;
+}
+body.neon-odyssey.theme-scifi :is(.application,.app,.hm-dialog,.spell-book) {
+  --atlas-bg:#121b2e !important; --atlas-bg-lighter:#202b44 !important;
+  --atlas-border:#415d79 !important; --atlas-border-light:#587390 !important;
+  --atlas-primary:#72dce7 !important; --atlas-primary-hover:#a5f2f5 !important;
+  --atlas-accent:#d78bdd !important; --atlas-link:#8ce5ee !important;
+  --atlas-text:#e1edf8 !important; --atlas-text-heading:#b8eef5 !important;
+  --atlas-text-secondary:#b8c9de !important; --atlas-text-dim:#95abc4 !important;
+  --atlas-input-bg:#10182b !important; --atlas-button-bg:#263452 !important;
+  --atlas-button-hover:#37496a !important; --atlas-button-border:#526c8c !important;
+  --atlas-button-text:#e7f7ff !important; --atlas-divider:#405571 !important;
+  --atlas-title-text:#e9faff !important;
+  --hero-mancer-bg:#131d31 !important; --hero-mancer-bg-elev:#1e2a44 !important;
+  --hero-mancer-bg-inset:#0c1526 !important; --hero-mancer-fg:#e2eef9 !important;
+  --hero-mancer-fg-muted:#a9bed6 !important; --hero-mancer-title:#c9f4fa !important;
+  --hero-mancer-border:#435c7b !important; --hero-mancer-border-strong:#6c8ca9 !important;
+  --hero-mancer-accent:#8edfe9 !important; --hero-mancer-accent-hover:#b9f4f8 !important;
+  --hero-mancer-accent-faint:#6edbe510 !important; --hero-mancer-accent-soft:#6edbe525 !important;
+  --hero-mancer-accent-glow:#a388d53a !important; --hero-mancer-fg-on-accent:#0b172a !important;
+}
+body.neon-odyssey.theme-scifi :is(#sidebar,#sidebar-content,.sidebar-popout,#players,#hotbar,#context-menu,#tooltip) {
+  background:linear-gradient(145deg,#1a2640f7,#101829fa);color:#e0edf7;border-color:#4b6580;
+}
+body.neon-odyssey.theme-scifi :is(#scene-controls,#controls) :is(button,.control-tool),
+body.neon-odyssey.theme-scifi #navigation .scene,
+body.neon-odyssey.theme-scifi #scene-navigation .scene,
+body.neon-odyssey.theme-scifi #hotbar .macro {
+  background:linear-gradient(#243754,#142238);color:#cbeaf5;border-color:#526d8c;
+}
+body.neon-odyssey.theme-scifi :is(#scene-controls,#controls) :is(button,.control-tool).active,
+body.neon-odyssey.theme-scifi #hotbar .macro:hover {background:#354462;border-color:#b287dd;box-shadow:0 0 5px #8fdde92b;}
+body.neon-odyssey.theme-scifi :is(.application,.app,.hm-dialog,.spell-book) :is(h1,h2,h3,legend) {color:#b0e7ef;border-color:#465d7b;}
+body.neon-odyssey.theme-scifi :is(.application,.app,.hm-dialog,.spell-book) :is(a.content-link,a.inline-roll) {background:#253652;color:#b4ecf4;border-color:#597694;}
+body.neon-odyssey.theme-scifi .chat-message {border-left-color:#aa86db;}
+body.neon-odyssey.theme-scifi .chat-message :is(.flavor-text,.whisper-to,.message-metadata) {color:#d2eaf7 !important;background:#14243ae8;}
+body.neon-odyssey.theme-scifi a:hover {text-shadow:0 0 5px #84e1ed55;}
+body.neon-odyssey.theme-scifi :is(#sidebar-tabs,#sidebar .tabs,.tabs,nav.tabs) [data-tab]:hover,
+body.neon-odyssey.theme-scifi .chat-message .message-header :is(a,button):hover {color:#b0f3f4 !important;border-color:#b88be1;text-shadow:none;}
+body.neon-odyssey.theme-scifi .dnd5e2.sheet.actor.character .sheet-body :is(.pill-lg.race,.pill-lg.background):hover:not(:has(a:hover)) {box-shadow:0 0 6px #b78bdb66;}
+body.neon-odyssey.theme-scifi .dnd5e2.vertical-tabs nav.tabs > .item:is(.active,:hover,:focus-visible) {background:#303b5c;border-color:#a98cda;box-shadow:inset 0 0 0 1px #8279b1;text-shadow:none;}
+body.neon-odyssey.theme-scifi #pause {width:280px;height:auto;aspect-ratio:auto;min-height:60px;background:#101d32d9;border:1px solid #8c8bc2;border-radius:5px;padding:18px;}
+body.neon-odyssey.theme-scifi #pause {position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);margin:0;}
+body.neon-odyssey.theme-scifi #pause.paused {display:flex;align-items:center;justify-content:center;}
+body.neon-odyssey.theme-scifi #pause::before {content:none;background:none;}
+body.neon-odyssey.theme-scifi #pause img {display:none;}
+body.neon-odyssey.theme-scifi #pause figcaption {position:static;width:auto;height:auto;clip-path:none;overflow:visible;margin:0;padding:0;color:#bdedf4;letter-spacing:.12em;font-size:20px;white-space:normal;}
+body.neon-odyssey.theme-scifi #pause > div {animation:none;}
+body.neon-odyssey.theme-scifi.mld-paused::before {content:none;background:none;animation:none;}
+body.neon-odyssey.theme-scifi.mld-paused::after {animation:none;background:none;border:1px solid #788bc766;box-shadow:none;}
+.neon-notes-balance {display:flex;gap:.6em;align-items:center;justify-content:space-between;padding:6px 10px;margin-top:8px;border:1px solid #596b91;border-radius:4px;color:#ace8ef;background:#14233a;font-size:12px;}
+.neon-conversion-hint {color:#a6bfd4;font-size:12px;margin:4px 12px;}
+body.neon-odyssey.theme-scifi .hm-wizard-header {background:linear-gradient(105deg,#1b344e,#302d50 65%,#483251);border-bottom:1px solid #d58bd680;}
+body.neon-odyssey.theme-scifi .hm-wizard-sidebar [role=tab][aria-selected=true] {box-shadow:inset 0 -2px #cf91de;}
+body.neon-odyssey.theme-scifi .dnd5e2.actor.character .window-content::before {
+  background-image:linear-gradient(110deg,#183c59,#342d58 62%,#573458);
+}
+body.neon-odyssey.theme-scifi.join h1 {display:none;}
+body.neon-odyssey.theme-scifi.join #join-game {
+  position:absolute;bottom:24px;left:50%;transform:translateX(-50%);
+  width:min(460px,calc(100vw - 32px));margin:0;
+}
+@media(prefers-reduced-motion:reduce) {
+  body.neon-odyssey.theme-scifi :is(.application,.app,.hm-dialog,.spell-book) {scroll-behavior:auto;}
+}
+
+body.neon-odyssey.theme-scifi :is(.hm-loading-overlay,.hm-busy-overlay,.hm-overlay) {backdrop-filter:none !important;}
+
+/* Crimson Galaxies: complete control skin for the science-fiction theme.
+   Static paints only; notification severity and sheet resource colors survive. */
+body.neon-odyssey.theme-scifi {
+  scrollbar-color:#8877ad #10182a;
+  --color-level-info:#70dce8;
+  --color-level-success:#74d4bb;
+  --color-level-warning:#e5be79;
+  --color-level-error:#ef91b5;
+}
+body.neon-odyssey.theme-scifi ::selection {color:#f6fbff;background:#654b8b;}
+body.neon-odyssey.theme-scifi :is(button,.button,[role=button]) {
+  --button-background-color:#24334d;
+  --button-border-color:#526c8a;
+  --button-text-color:#e6f4ff;
+  --button-hover-background-color:#344362;
+  --button-hover-border-color:#7fe3ed;
+  --button-hover-text-color:#ffffff;
+  background:linear-gradient(110deg,#22364e,#302b4a);
+  border-color:#526c8a;color:#e6f4ff;
+  text-shadow:none;
+}
+body.neon-odyssey.theme-scifi :is(button,.button,[role=button]):not(:disabled):is(:hover,:focus-visible) {
+  background:linear-gradient(110deg,#30465f,#43365b);
+  color:#f0fdff;border-color:#83dfe9;
+  box-shadow:inset 0 0 0 1px #b990da40;
+}
+body.neon-odyssey.theme-scifi :is(button,.button)[aria-pressed=true],
+body.neon-odyssey.theme-scifi :is(button,.button).active {
+  color:#c1f7fc;border-color:#bc91e1;background:#343651;
+}
+body.neon-odyssey.theme-scifi :is(button,input,select,textarea):disabled {opacity:.55;}
+body.neon-odyssey.theme-scifi :is(input[type=checkbox],input[type=radio],input[type=range]) {accent-color:#80dce9;}
+body.neon-odyssey.theme-scifi input[type=checkbox] {
+  --checkbox-checked-color:#80dce9;--checkbox-background-color:#18263d;
+  --checkbox-checkmark-color:#0d1728;
+}
+body.neon-odyssey.theme-scifi input[type=range] {
+  --range-track-color:#3c4c68;--range-thumb-background-color:#b8a0e1;
+  --range-thumb-border-color:#83dfe9;
+}
+body.neon-odyssey.theme-scifi :is(fieldset,hr) {border-color:#485d7b;}
+body.neon-odyssey.theme-scifi :is(fieldset legend,.form-group label) {color:#cde7f3;}
+body.neon-odyssey.theme-scifi :is(.hint,.form-fields .units,.form-group .notes) {color:#adc0d6;}
+body.neon-odyssey.theme-scifi :is(#context-menu,.context-menu,#tooltip,.tooltip,.notification,.dialog-buttons,.form-footer) {
+  background:linear-gradient(120deg,#1b2c43,#242039);
+  color:#e3f0fa;border-color:#6d7caa;
+}
+body.neon-odyssey.theme-scifi :is(#context-menu,.context-menu) :is(li,.context-item):hover {background:#35405c;color:#bcf4fa;}
+body.neon-odyssey.theme-scifi .notification:is(.error,.warning) {border-left:3px solid var(--color-level-warning);}
+body.neon-odyssey.theme-scifi .notification.error {border-left-color:var(--color-level-error);}
+body.neon-odyssey.theme-scifi :is(#sidebar-tabs,#sidebar .tabs,nav.tabs) :is(.active,[aria-selected=true]) {
+  color:#b8f2f8;border-color:#c792dc;text-shadow:none;
+}
+body.neon-odyssey.theme-scifi :is(.midi-qol-item-card,.midi-qol-single-hit-card,.midi-qol-flex-container) {
+  --color-text-dark-primary:#e3edf7;--color-text-dark-secondary:#bacbdd;
+  color:#e3edf7;
+}
+body.neon-odyssey.theme-scifi :is(.midi-qol-item-card,.dnd5e2.chat-card) :is(.card-header,.card-footer) {
+  background:#1d2b44;color:#d9eff8;border-color:#526787;
+}
+
+/* Cosmic gradients: legible dark centers with luminous color at the edges. */
+body.neon-odyssey.theme-scifi :is(.application,.app,.hm-dialog,.spell-book) .window-content,
+body.neon-odyssey.theme-scifi :is(#sidebar,#sidebar-content,.sidebar-popout) {
+  background:linear-gradient(135deg,#163149f5 0%,#191d38fa 40%,#302044f5 78%,#40263ef5 100%);
+}
+body.neon-odyssey.theme-scifi :is(.application,.app,.hm-dialog,.spell-book) .window-header {
+  background:linear-gradient(105deg,#17516a 0%,#343264 52%,#693b65 100%);
+  border-bottom-color:#af9de1;
+}
+body.neon-odyssey.theme-scifi :is(button,.button,[role=button]) {
+  background:linear-gradient(115deg,#20465d,#39345d 58%,#53364f);
+}
+body.neon-odyssey.theme-scifi :is(#scene-controls,#controls) :is(button,.control-tool),
+body.neon-odyssey.theme-scifi #hotbar .macro {
+  background:linear-gradient(145deg,#19485c,#292d4f 55%,#51314e);
+}
+body.neon-odyssey.theme-scifi .chat-message {
+  background:linear-gradient(125deg,#162d40,#202038 65%,#30213c);
+}
+/* One fixed paint layer. No particles, timers, filters, animation or input capture. */
+body.neon-odyssey.theme-scifi.game::after {
+  content:"";position:fixed;inset:0;z-index:9;pointer-events:none;
+  background:
+    radial-gradient(circle at 2% 14%,#c4fbffdb 0 1px,transparent 2px),
+    radial-gradient(circle at 5% 42%,#c79ce6bf 0 1px,transparent 2px),
+    radial-gradient(circle at 1% 74%,#f2b9e3c9 0 1px,transparent 2px),
+    radial-gradient(circle at 8% 96%,#c4fbffb0 0 1px,transparent 2px),
+    radial-gradient(circle at 27% 2%,#c4fbffad 0 1px,transparent 2px),
+    radial-gradient(circle at 64% 3%,#d4b3efc4 0 1px,transparent 2px),
+    radial-gradient(circle at 89% 2%,#f2b9e3b8 0 1px,transparent 2px),
+    radial-gradient(circle at 98% 23%,#c4fbffb0 0 1px,transparent 2px),
+    radial-gradient(circle at 96% 61%,#c79ce6b8 0 1px,transparent 2px),
+    radial-gradient(circle at 99% 87%,#c4fbffc4 0 1px,transparent 2px),
+    radial-gradient(circle at 73% 98%,#f2b9e3bd 0 1px,transparent 2px),
+    radial-gradient(circle at 44% 97%,#c4fbffa6 0 1px,transparent 2px);
+}
+/* The pause panel is a static cosmic navigation beacon. */
+body.neon-odyssey.theme-scifi #pause {
+  width:min(360px,calc(100vw - 40px));min-height:132px;padding:26px 24px 20px;
+  flex-direction:column;gap:12px;overflow:visible;
+  background:linear-gradient(125deg,#14384bed,#242440f5 50%,#4b2948ed);
+  border:1px solid #b89bdf;border-radius:12px;
+  box-shadow:0 10px 30px #0006,inset 0 1px #b9f3ff80;
+}
+body.neon-odyssey.theme-scifi #pause::before {
+  content:"✦   ◇   ✦";display:block;position:static;width:auto;height:auto;
+  color:#b8f3ff;background:none;border:0;box-shadow:none;
+  font-size:28px;line-height:1;letter-spacing:.35em;animation:none;
+}
+body.neon-odyssey.theme-scifi #pause::after {
+  content:"CRIMSON GALAXIES · SIGNAL ON HOLD";display:block;
+  color:#c5b9e4;font:10px/1.5 sans-serif;letter-spacing:.16em;text-align:center;
+  position:static;background:none;border:0;box-shadow:none;animation:none;
+}
+body.neon-odyssey.theme-scifi #pause figcaption {
+  color:#e0f9ff;text-shadow:none;font-size:21px;font-weight:600;letter-spacing:.2em;
+}
+@media print {
+  body.neon-odyssey.theme-scifi.game::after {display:none;}
+}
+/* Cancel the installed global Crimson pause pulse before centering the beacon. */
+body.neon-odyssey.theme-scifi #pause {
+  animation:none !important;transform:translate(-50%,-50%) !important;
+  transition:none;filter:none;backdrop-filter:none;
+}
+body.neon-odyssey.theme-scifi #pause :is(figcaption,div),
+body.neon-odyssey.theme-scifi #pause::before,
+body.neon-odyssey.theme-scifi #pause::after {animation:none !important;}
+
+/* Pause beacon: branded for this world, caption lifted inside the panel. */
+body.neon-odyssey.theme-scifi #pause {
+  padding:12px 24px 36px;
+  gap:8px;
+}
+body.neon-odyssey.theme-scifi #pause figcaption {
+  color:transparent;font-size:0;line-height:1;letter-spacing:0;
+}
+body.neon-odyssey.theme-scifi #pause figcaption::before {
+  content:"NEON ODYSSEY";display:block;
+  color:#e0f9ff;font-size:21px;font-weight:600;letter-spacing:.2em;line-height:1.2;
+  transform:translateY(-6px);
+}
+body.neon-odyssey.theme-scifi #pause::after {
+  content:"SIGNAL ON HOLD";
+}
+
+/* The installed dragon theme styles the pause caption as a gold plaque with
+   finials (body #pause figcaption / ::before / ::after). Its selectors lose on
+   every property this world restates, but anything it declares and this world
+   does not still applies — the finial's absolute left:-2.7em was dragging the
+   wordmark outside the panel and its 2.6em width wrapped it onto two lines.
+   Reset the inherited chrome rather than override it piecemeal. */
+body.neon-odyssey.theme-scifi #pause figcaption {
+  position:static;inset:auto;flex:none;display:block;
+  width:auto;height:auto;margin:0;padding:0;
+  border:0;background:none;box-shadow:none;overflow:visible;
+  animation:none;
+}
+body.neon-odyssey.theme-scifi #pause figcaption::before {
+  position:static;inset:auto;width:auto;height:auto;margin:0;padding:0;
+  float:none;background:none;border:0;box-shadow:none;filter:none;
+  transform:none;white-space:nowrap;text-align:center;
+  color:#e0f9ff;font-size:21px;font-weight:600;letter-spacing:.2em;line-height:1.2;
+}
+body.neon-odyssey.theme-scifi #pause figcaption::after {
+  content:none;display:none;
+}
+body.neon-odyssey.theme-scifi #pause::after {
+  position:static;inset:auto;flex:none;
+  width:auto;height:auto;margin:0;padding:0;
+  background:none;border:0;box-shadow:none;filter:none;
+  white-space:nowrap;
+}
+
+/* Core hides the beacon with #pause{display:none} and shows it from .paused, but
+   installed themes style #pause without that guard, which pins SIGNAL ON HOLD on
+   screen even when the game is running. Tie visibility to the class core sets, no
+   matter which theme is active or which classes the body carries. */
+#pause:not(.paused) {display:none !important;}
+
+/* Core leaves the pause figure at pointer-events:none, so the panel needs an explicit
+   way out. Built by neon-odyssey.mjs; GM only. */
+body.neon-odyssey.theme-scifi #pause #neon-resume {
+  pointer-events:auto;margin:2px 0 0;padding:5px 20px;
+  border:1px solid #2ee6ff88;border-radius:999px;
+  background:#07202e;color:#c8f9ff;
+  font:600 11px/1.4 "Atkinson Hyperlegible Next","Signika",sans-serif;
+  letter-spacing:.18em;text-transform:uppercase;cursor:pointer;
+  box-shadow:0 0 12px #2ee6ff33;
+  transition:background .12s ease,box-shadow .12s ease,border-color .12s ease;
+}
+body.neon-odyssey.theme-scifi #pause #neon-resume:hover,
+body.neon-odyssey.theme-scifi #pause #neon-resume:focus-visible {
+  border-color:#2ee6ff;background:#0b2c3f;color:#eafcff;
+  box-shadow:0 0 18px #2ee6ff66,inset 0 0 12px #2ee6ff22;outline:none;
+}
+
+/* ==========================================================================
+   Animated starfield + glitching pause beacon.
+   Replaces the earlier single static star paint with two drifting layers:
+   a dense faint set hugging the viewport edges and a sparse bright set that
+   twinkles on its own phase. Both animate only transform/opacity so they stay
+   on the compositor.
+   ========================================================================== */
+body.neon-odyssey.theme-scifi.game::after {
+  content:"";position:fixed;inset:-6%;z-index:9;pointer-events:none;
+  background:
+    radial-gradient(circle at 2% 7%,#c4fbffd9 0 1px,transparent 2px),
+    radial-gradient(circle at 6% 22%,#c79ce6c4 0 1px,transparent 2px),
+    radial-gradient(circle at 3% 41%,#f2b9e3c9 0 1px,transparent 2px),
+    radial-gradient(circle at 9% 58%,#c4fbffb8 0 1px,transparent 2px),
+    radial-gradient(circle at 2% 73%,#c79ce6b8 0 1px,transparent 2px),
+    radial-gradient(circle at 7% 88%,#f2b9e3c4 0 1px,transparent 2px),
+    radial-gradient(circle at 14% 96%,#c4fbffcc 0 1px,transparent 2px),
+    radial-gradient(circle at 24% 3%,#c4fbffad 0 1px,transparent 2px),
+    radial-gradient(circle at 33% 1%,#d4b3efc4 0 1px,transparent 2px),
+    radial-gradient(circle at 47% 4%,#c4fbfff0 0 1px,transparent 2px),
+    radial-gradient(circle at 58% 2%,#c79ce6c4 0 1px,transparent 2px),
+    radial-gradient(circle at 69% 3%,#f2b9e3c9 0 1px,transparent 2px),
+    radial-gradient(circle at 78% 1%,#c4fbffd4 0 1px,transparent 2px),
+    radial-gradient(circle at 88% 4%,#d4b3efb8 0 1px,transparent 2px),
+    radial-gradient(circle at 96% 9%,#c4fbffd9 0 1px,transparent 2px),
+    radial-gradient(circle at 93% 26%,#f2b9e3c4 0 1px,transparent 2px),
+    radial-gradient(circle at 97% 44%,#c4fbffb8 0 1px,transparent 2px),
+    radial-gradient(circle at 91% 62%,#c79ce6cc 0 1px,transparent 2px),
+    radial-gradient(circle at 96% 78%,#c4fbffd4 0 1px,transparent 2px),
+    radial-gradient(circle at 89% 93%,#f2b9e3c9 0 1px,transparent 2px),
+    radial-gradient(circle at 76% 97%,#c4fbffad 0 1px,transparent 2px),
+    radial-gradient(circle at 63% 98%,#c79ce6c4 0 1px,transparent 2px),
+    radial-gradient(circle at 51% 96%,#c4fbfff0 0 1px,transparent 2px),
+    radial-gradient(circle at 38% 98%,#d4b3efb8 0 1px,transparent 2px),
+    radial-gradient(circle at 27% 95%,#c4fbffcc 0 1px,transparent 2px),
+    radial-gradient(circle at 12% 68%,#f2b9e3c4 0 1px,transparent 2px);
+  animation:neon-star-drift 260s ease-in-out infinite;
+  will-change:transform;
+}
+
+/* Brighter twinkling set on the document element, so it can pulse on a
+   different phase from the edge field. */
+html:has(body.neon-odyssey.theme-scifi.game)::after {
+  content:"";position:fixed;inset:-6%;z-index:9;pointer-events:none;
+  background:
+    radial-gradient(circle at 4% 15%,#eafcff 0 1.5px,#c4fbff55 1.5px 4px,transparent 5px),
+    radial-gradient(circle at 1% 52%,#fff 0 1.5px,#f2b9e355 1.5px 4px,transparent 5px),
+    radial-gradient(circle at 5% 81%,#eafcff 0 1.5px,#c4fbff4d 1.5px 4px,transparent 5px),
+    radial-gradient(circle at 18% 2%,#fff 0 1.5px,#c4fbff4d 1.5px 4px,transparent 5px),
+    radial-gradient(circle at 41% 98%,#eafcff 0 1.5px,#f2b9e34d 1.5px 4px,transparent 5px),
+    radial-gradient(circle at 72% 2%,#fff 0 1.5px,#c4fbff4d 1.5px 4px,transparent 5px),
+    radial-gradient(circle at 94% 36%,#eafcff 0 1.5px,#f2b9e355 1.5px 4px,transparent 5px),
+    radial-gradient(circle at 98% 66%,#fff 0 1.5px,#c4fbff4d 1.5px 4px,transparent 5px),
+    radial-gradient(circle at 85% 96%,#eafcff 0 1.5px,#f2b9e34d 1.5px 4px,transparent 5px),
+    radial-gradient(circle at 29% 4%,#fff 0 1.5px,#c4fbff4d 1.5px 4px,transparent 5px),
+    radial-gradient(circle at 57% 97%,#eafcff 0 1.5px,#f2b9e355 1.5px 4px,transparent 5px),
+    radial-gradient(circle at 8% 34%,#fff 0 1.5px,#c4fbff4d 1.5px 4px,transparent 5px);
+  animation:neon-star-twinkle 13s ease-in-out infinite,neon-star-drift-b 340s linear infinite;
+  will-change:opacity,transform;
+}
+
+@keyframes neon-star-drift {
+  0%{transform:translate3d(0,0,0)}
+  33%{transform:translate3d(-16px,11px,0)}
+  66%{transform:translate3d(9px,-14px,0)}
+  100%{transform:translate3d(0,0,0)}
+}
+@keyframes neon-star-drift-b {
+  0%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(14px,-10px,0)}
+  100%{transform:translate3d(0,0,0)}
+}
+@keyframes neon-star-twinkle {
+  0%,100%{opacity:.42}
+  22%{opacity:1}
+  41%{opacity:.55}
+  63%{opacity:.92}
+  82%{opacity:.48}
+}
+
+/* Pause beacon: a scan band sweeps the panel, the caption glows and the
+   SIGNAL ON HOLD line slices and shifts on a slow glitch cycle. */
+body.neon-odyssey.theme-scifi #pause {
+  background-image:
+    repeating-linear-gradient(180deg,#9ff6ff1f 0 1px,transparent 1px 4px),
+    linear-gradient(125deg,#14384bed,#242440f5 50%,#4b2948ed);
+  background-size:100% 160px,100% 100%;
+  background-repeat:repeat,no-repeat;
+  background-position:0 -160px,0 0;
+  box-shadow:0 0 26px #5ee7f22e,0 10px 30px #0006,inset 0 1px #b9f3ff80;
+  animation:neon-pause-scan 6s linear infinite,neon-pause-breathe 5.5s ease-in-out infinite !important;
+}
+body.neon-odyssey.theme-scifi #pause figcaption::before {
+  text-shadow:0 0 8px #7fe9f680,0 0 22px #7fe9f640;
+}
+body.neon-odyssey.theme-scifi #pause::after {
+  color:#eafcff;
+  text-shadow:0 0 5px #8ef0fb,0 0 14px #5ee7f2aa,0 0 30px #b98fe644;
+  animation:neon-signal-glow 3.2s ease-in-out infinite,neon-signal-glitch 6.8s steps(1,end) infinite !important;
+  will-change:transform;
+}
+body.neon-odyssey.theme-scifi #pause::before {
+  animation:neon-signal-flicker 4.4s ease-in-out infinite !important;
+}
+
+@keyframes neon-pause-scan {
+  0%{background-position:0 -160px,0 0}
+  100%{background-position:0 160px,0 0}
+}
+@keyframes neon-pause-breathe {
+  0%,100%{box-shadow:0 0 18px #ff55b026,0 10px 30px #0006,inset 0 1px #ffd6ee99}
+  50%{box-shadow:0 0 34px #ff55b059,0 10px 30px #0006,inset 0 1px #ffe8f6b8}
+}
+@keyframes neon-signal-glow {
+  0%,100%{text-shadow:0 0 4px #8ef0fb,0 0 12px #5ee7f288,0 0 24px #b98fe633}
+  45%{text-shadow:0 0 8px #b6f7ff,0 0 20px #5ee7f2cc,0 0 42px #b98fe666}
+  52%{text-shadow:0 0 3px #8ef0fb,0 0 10px #5ee7f255,0 0 18px #b98fe622}
+}
+@keyframes neon-signal-glitch {
+  0%,86%,100%{clip-path:none;transform:translate(0,0);filter:none}
+  87%{clip-path:inset(18% 0 52% 0);transform:translate(-3px,0);filter:hue-rotate(24deg)}
+  88%{clip-path:inset(58% 0 12% 0);transform:translate(3px,-1px);text-shadow:-3px 0 #ff3d9a,3px 0 #5ee7f2,0 0 12px #8ef0fb}
+  89%{clip-path:none;transform:translate(0,0)}
+  92%{clip-path:inset(34% 0 44% 0);transform:translate(2px,0) skewX(-7deg)}
+  93%{clip-path:inset(70% 0 4% 0);transform:translate(-2px,0)}
+  94%{clip-path:none;transform:translate(0,0);filter:none}
+}
+@keyframes neon-signal-flicker {
+  0%,100%{color:#b8f3ff;opacity:1}
+  47%{color:#d9b6ff;opacity:.72}
+  49%{color:#b8f3ff;opacity:1}
+  73%{color:#ff9ad0;opacity:.85}
+  75%{color:#b8f3ff;opacity:1}
+}
+
+@media (prefers-reduced-motion:reduce) {
+  body.neon-odyssey.theme-scifi.game::after,
+  html:has(body.neon-odyssey.theme-scifi.game)::after,
+  body.neon-odyssey.theme-scifi #pause,
+  body.neon-odyssey.theme-scifi #pause::before,
+  body.neon-odyssey.theme-scifi #pause::after {animation:none !important;}
+}
+@media print {
+  html:has(body.neon-odyssey.theme-scifi.game)::after {display:none;}
+}
+
+/* ==========================================================================
+   Pink accent pass.
+   The skin was cyan-and-violet with only a stray #ed8cda; this lifts the base
+   surfaces one step and puts a hot magenta on the edges that carry meaning:
+   window headers, active tabs, folder headers, chat, hotbar and the beacon.
+   ========================================================================== */
+body.neon-odyssey.theme-scifi {
+  --neon-pink:#ff4fb0;
+  --neon-pink-bright:#ff8fd2;
+  --neon-pink-deep:#c02a7d;
+  --button-hover-border-color:#ff8fd2;
+  --input-focus-outline-color:#ff6ec0;
+  --color-text-selection-bg:#7a2f63;
+  --color-scrollbar:#8a5a86;
+  --input-background-color:#141d33;
+}
+
+/* Slightly brighter glass for every window and panel. */
+body.neon-odyssey.theme-scifi :is(.application,.app,.hm-dialog,.spell-book) {
+  border-color:#5d7592;
+  box-shadow:0 7px 22px #0007,inset 0 1px #ff9ad040;
+}
+body.neon-odyssey.theme-scifi :is(.application,.app,.hm-dialog,.spell-book) .window-content {
+  background:linear-gradient(135deg,#222d49fa,#162035fc);
+}
+body.neon-odyssey.theme-scifi :is(.application,.app,.hm-dialog,.spell-book) .window-header {
+  background:linear-gradient(105deg,#1d3d57 0%,#3b3459 58%,#7d3a6d 86%,#b5307c 100%);
+  border-bottom:2px solid var(--neon-pink);
+  box-shadow:0 1px 0 #ff8fd233;
+}
+body.neon-odyssey.theme-scifi :is(.application,.app,.hm-dialog,.spell-book) .window-title {
+  color:#fff0f8;text-shadow:0 0 6px #ff55b055;
+}
+
+/* Buttons keep their gradient but warm their top-right corner and hover in pink. */
+body.neon-odyssey.theme-scifi :is(button,.button,[role=button]) {
+  background:linear-gradient(115deg,#2b4c67,#3e3b66 58%,#6d3a66);
+  border-color:#5f7591;
+}
+body.neon-odyssey.theme-scifi :is(button,.button,[role=button]):not(:disabled):is(:hover,:focus-visible) {
+  border-color:var(--neon-pink-bright);
+  box-shadow:0 0 8px #ff55b03d,inset 0 0 0 1px #ff9ad033;
+}
+body.neon-odyssey.theme-scifi :is(button,.button)[aria-pressed=true],
+body.neon-odyssey.theme-scifi :is(button,.button).active {
+  color:#ffe7f4;border-color:var(--neon-pink);background:#4a3559;
+}
+
+/* Active tabs and sidebar entries get the hot edge. */
+body.neon-odyssey.theme-scifi :is(.tabs [data-tab].active,.tabs .item.active),
+body.neon-odyssey.theme-scifi :is(#sidebar-tabs,#sidebar .tabs,nav.tabs) :is(.active,[aria-selected=true]) {
+  color:#ffe3f3;border-bottom-color:var(--neon-pink);text-shadow:0 0 7px #ff55b055;
+}
+body.neon-odyssey.theme-scifi #sidebar {border-left:1px solid #8a4a7c;}
+body.neon-odyssey.theme-scifi :is(#sidebar,#sidebar-content,.sidebar-popout,#players,#hotbar,#context-menu,#tooltip) {
+  background:linear-gradient(145deg,#213050f7,#131d31fa);
+}
+body.neon-odyssey.theme-scifi :is(.directory .folder-header,.directory-list .folder-header) {
+  background:linear-gradient(100deg,#2b455f,#4d3056);
+  border-left:3px solid var(--neon-pink);
+}
+body.neon-odyssey.theme-scifi :is(.directory-item,.document,.folder-header):hover {color:#ffc9e6;}
+body.neon-odyssey.theme-scifi :is(.directory-item,.document):hover :is(.entry-name,.document-name) {color:#ffc9e6;}
+
+/* Chat and dice results get a pink spine so the log reads warm. */
+body.neon-odyssey.theme-scifi .chat-message {
+  background:#1c2740;border-left:2px solid var(--neon-pink);
+}
+body.neon-odyssey.theme-scifi .chat-message :is(.dice-total,.dice-formula) {
+  background:#221b35;border-color:#b5548f;color:#ffeaf6;
+}
+body.neon-odyssey.theme-scifi a:hover {text-shadow:0 0 6px #ff55b066;}
+
+/* Hotbar and scene controls: pink on the active slot. */
+body.neon-odyssey.theme-scifi :is(#scene-controls,#controls) :is(button,.control-tool).active,
+body.neon-odyssey.theme-scifi #hotbar .macro:hover,
+body.neon-odyssey.theme-scifi :is(#hotbar .macro,#scene-navigation .scene.view) {
+  background:#43395e;border-color:var(--neon-pink);box-shadow:0 0 7px #ff55b04d;
+}
+
+/* Pause beacon: pink rim and halo, keeping the cyan caption glow. */
+body.neon-odyssey.theme-scifi #pause {
+  border-color:var(--neon-pink-bright);
+  box-shadow:0 0 26px #ff55b040,0 10px 30px #0006,inset 0 1px #ffd6ee88;
+}
+body.neon-odyssey.theme-scifi #pause::before {color:#ffc2e5;}
+
+body.neon-odyssey.theme-scifi ::-webkit-scrollbar-thumb {background:#8a5a86;}
+body.neon-odyssey.theme-scifi ::-webkit-scrollbar-thumb:hover {background:var(--neon-pink);}
+
+@media (prefers-reduced-motion:reduce) {
+  body.neon-odyssey.theme-scifi :is(button,.button,[role=button]):not(:disabled):is(:hover,:focus-visible) {box-shadow:none;}
+}
+
+/* ==========================================================================
+   Random glitch pass over the whole interface.
+   CSS cannot roll dice, so "random" comes from long irregular cycles with
+   staggered negative delays: each element sits still most of the time and
+   twitches on its own schedule, so the room is never quiet but never uniform.
+   Everything is clip-path / transform / opacity / text-shadow on existing
+   elements plus one veiled overlay; nothing takes pointer input.
+   ========================================================================== */
+
+@keyframes neon-glitch-slice {
+  0%,89%,91.4%,100%{clip-path:none;transform:translate3d(0,0,0);filter:none}
+  89.6%{clip-path:inset(10% 0 64% 0);transform:translate3d(-3px,0,0);filter:hue-rotate(32deg) saturate(1.35)}
+  90.2%{clip-path:inset(56% 0 16% 0);transform:translate3d(3px,0,0);filter:none}
+  90.8%{clip-path:inset(30% 0 46% 0);transform:translate3d(-2px,0,0)}
+}
+@keyframes neon-glitch-rgb {
+  0%,87%,89.6%,100%{text-shadow:0 0 6px #ff55b04d}
+  87.6%{text-shadow:-2px 0 #5ee7f2,2px 0 #ff4fb0,0 0 10px #ff55b0cc}
+  88.2%{text-shadow:2px 0 #5ee7f2,-2px 0 #ff4fb0}
+  88.8%{text-shadow:-1px 0 #ff8fd2,1px 0 #5ee7f2,0 0 8px #ff55b0aa}
+}
+@keyframes neon-glitch-band {
+  0%,95.5%,100%{opacity:1;transform:translate3d(0,0,0);filter:none}
+  95.8%{opacity:.55;transform:translate3d(-4px,0,0);filter:hue-rotate(40deg)}
+  96.3%{opacity:1;transform:translate3d(5px,0,0);filter:none}
+  96.8%{opacity:.7;transform:translate3d(-2px,0,0)}
+}
+@keyframes neon-glitch-veil {
+  0%,93.4%,94.8%,100%{opacity:0;transform:translate3d(0,0,0)}
+  93.7%{opacity:.55;transform:translate3d(-4px,0,0)}
+  94.1%{opacity:.24;transform:translate3d(5px,0,0)}
+  94.5%{opacity:.4;transform:translate3d(-2px,1px,0)}
+}
+
+/* Title bars and their labels. */
+body.neon-odyssey.theme-scifi :is(.application,.app,.hm-dialog,.spell-book) .window-header {
+  animation:neon-glitch-slice 9.7s steps(1,end) infinite;
+  animation-delay:-3.1s;
+}
+body.neon-odyssey.theme-scifi :is(.application,.app,.hm-dialog,.spell-book) .window-title {
+  animation:neon-glitch-rgb 6.3s steps(1,end) infinite;
+}
+body.neon-odyssey.theme-scifi :is(.application,.app,.hm-dialog,.spell-book):nth-of-type(2n) .window-title {
+  animation-duration:8.1s;animation-delay:-1.7s;
+}
+body.neon-odyssey.theme-scifi :is(.application,.app,.hm-dialog,.spell-book):nth-of-type(3n) .window-title {
+  animation-duration:11.3s;animation-delay:-4.9s;
+}
+
+/* Sidebar, directories and chat. */
+body.neon-odyssey.theme-scifi :is(#sidebar-tabs,#sidebar .tabs) :is(.active,[aria-selected=true]) {
+  animation:neon-glitch-rgb 7.4s steps(1,end) infinite;
+  animation-delay:-2.3s;
+}
+body.neon-odyssey.theme-scifi :is(.directory .folder-header,.directory-list .folder-header) {
+  animation:neon-glitch-slice 12.5s steps(1,end) infinite;
+  animation-delay:-6.7s;
+}
+body.neon-odyssey.theme-scifi .chat-message {
+  animation:neon-glitch-slice 13.3s steps(1,end) infinite;
+}
+body.neon-odyssey.theme-scifi .chat-message:nth-child(2n) {animation-duration:9.4s;animation-delay:-5.9s;}
+body.neon-odyssey.theme-scifi .chat-message:nth-child(3n) {animation-duration:15.1s;animation-delay:-11.3s;}
+
+/* Hotbar slots drift and split on their own clocks. */
+body.neon-odyssey.theme-scifi #hotbar .macro {animation:neon-glitch-band 8.9s steps(1,end) infinite;}
+body.neon-odyssey.theme-scifi #hotbar .macro:nth-child(2n) {animation-duration:10.7s;animation-delay:-2.1s;}
+body.neon-odyssey.theme-scifi #hotbar .macro:nth-child(3n) {animation-duration:12.1s;animation-delay:-7.4s;}
+body.neon-odyssey.theme-scifi #hotbar .macro:nth-child(4n) {animation-duration:7.7s;animation-delay:-4.3s;}
+
+/* Inputs shiver on focus, buttons flicker on hover. */
+@keyframes neon-glitch-shiver {
+  0%,100%{transform:translate3d(0,0,0)}
+  25%{transform:translate3d(-1px,0,0)}
+  50%{transform:translate3d(1px,0,0)}
+  75%{transform:translate3d(-1px,1px,0)}
+}
+body.neon-odyssey.theme-scifi :is(input,select,textarea):focus {
+  animation:neon-glitch-shiver .9s steps(2,end) 2;
+}
+
+/* One veil across the viewport, flashing scanlines and vertical tears. */
+html:has(body.neon-odyssey.theme-scifi)::before {
+  content:"";position:fixed;inset:-2%;z-index:9998;pointer-events:none;
+  background:
+    repeating-linear-gradient(180deg,#5ee7f222 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(90deg,#ff4fb018 0 2px,transparent 2px 9px);
+  opacity:0;
+  animation:neon-glitch-veil 10.4s steps(1,end) infinite;
+}
+
+@media (prefers-reduced-motion:reduce) {
+  body.neon-odyssey.theme-scifi :is(.application,.app,.hm-dialog,.spell-book) .window-header,
+  body.neon-odyssey.theme-scifi :is(.application,.app,.hm-dialog,.spell-book) .window-title,
+  body.neon-odyssey.theme-scifi :is(#sidebar-tabs,#sidebar .tabs) :is(.active,[aria-selected=true]),
+  body.neon-odyssey.theme-scifi :is(.directory .folder-header,.directory-list .folder-header),
+  body.neon-odyssey.theme-scifi .chat-message,
+  body.neon-odyssey.theme-scifi #hotbar .macro,
+  body.neon-odyssey.theme-scifi :is(input,select,textarea):focus,
+  html:has(body.neon-odyssey.theme-scifi)::before {animation:none !important;}
+}
+
+/* ==========================================================================
+   Edge sparkle layer (built by neon-edge-fx.mjs).
+   Individually animated stars, four-point sparkles, drifting neon bits and
+   shooting stars around the borders of the screen. Only transform and opacity
+   animate, so the work stays on the compositor. No filters or blur.
+   ========================================================================== */
+/* Re-enabled: stars and shooting stars are back. The big glints and tumbling
+   bits stay off through COUNTS in neon-edge-fx.mjs, not by hiding the layer. */
+#neon-edge-fx {
+  position:fixed;inset:0;z-index:9;pointer-events:none;overflow:hidden;contain:strict;
+}
+#neon-edge-fx i {
+  position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);
+  margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);color:var(--c);
+  animation:neon-fx-drift var(--d) ease-in-out var(--delay) infinite alternate;
+  will-change:transform;
+}
+#neon-edge-fx i::before {content:"";position:absolute;inset:0;background:currentColor;}
+
+/* Stars: round points that swell and fade. */
+#neon-edge-fx .dot::before {
+  border-radius:50%;box-shadow:0 0 5px 1px currentColor;
+  animation:neon-fx-twinkle var(--t) ease-in-out var(--delay) infinite;
+}
+/* Sparkles: four-point glints that flare, turn and vanish. */
+#neon-edge-fx .spark::before {
+  background:radial-gradient(circle,#fff 0 18%,currentColor 40%);
+  clip-path:polygon(50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0 50%,43% 43%);
+  animation:neon-fx-sparkle var(--t) ease-in-out var(--delay) infinite;
+}
+/* Floating bits: small outlined shapes that tumble as they drift along the edge. */
+#neon-edge-fx .bit {opacity:.62;}
+#neon-edge-fx .bit::before {animation:neon-fx-spin var(--t) linear var(--delay) infinite;}
+#neon-edge-fx .bit.diamond::before {background:none;border:1px solid currentColor;transform:rotate(45deg);animation-name:neon-fx-spin-diamond;}
+#neon-edge-fx .bit.ring::before {background:none;border:1px solid currentColor;border-radius:50%;animation-name:neon-fx-pulse;}
+#neon-edge-fx .bit.plus::before {clip-path:polygon(42% 0,58% 0,58% 42%,100% 42%,100% 58%,58% 58%,58% 100%,42% 100%,42% 58%,0 58%,0 42%,42% 42%);}
+#neon-edge-fx .bit.dash::before {inset:calc(50% - 1px) 0;border-radius:1px;}
+#neon-edge-fx .bit.tri::before {clip-path:polygon(50% 6%,96% 92%,4% 92%,50% 6%,50% 24%,20% 82%,80% 82%,50% 24%);}
+/* Shooting stars: a thin streak that crosses a stretch of the top or bottom edge. */
+#neon-edge-fx .streak {
+  width:110px;height:2px;margin:0;opacity:0;
+  animation:neon-fx-streak var(--d) linear var(--delay) infinite;
+}
+#neon-edge-fx .streak::before {
+  background:linear-gradient(90deg,transparent,currentColor 70%,#fff);border-radius:2px;
+}
+
+@keyframes neon-fx-drift {
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(var(--dx),var(--dy),0)}
+}
+@keyframes neon-fx-twinkle {
+  0%,100%{opacity:.25;transform:scale(.7)}
+  30%{opacity:1;transform:scale(1.25)}
+  55%{opacity:.5;transform:scale(.9)}
+  78%{opacity:.95;transform:scale(1.1)}
+}
+@keyframes neon-fx-sparkle {
+  0%,58%,100%{opacity:0;transform:scale(.2) rotate(0deg)}
+  70%{opacity:1;transform:scale(1) rotate(45deg)}
+  78%{opacity:.75;transform:scale(.7) rotate(70deg)}
+  86%{opacity:1;transform:scale(1.15) rotate(90deg)}
+}
+@keyframes neon-fx-spin {to{transform:rotate(360deg)}}
+@keyframes neon-fx-spin-diamond {from{transform:rotate(45deg)}to{transform:rotate(405deg)}}
+@keyframes neon-fx-pulse {
+  0%,100%{transform:scale(.7);opacity:.5}
+  50%{transform:scale(1.25);opacity:1}
+}
+@keyframes neon-fx-streak {
+  0%,86%{opacity:0;transform:translate3d(0,0,0) rotate(var(--a))}
+  88%{opacity:.95}
+  97%{opacity:.7}
+  100%{opacity:0;transform:translate3d(var(--dx),var(--dy),0) rotate(var(--a))}
+}
+/* Reduced motion: keep the stars as a still scatter, drop everything that moves. */
+@media (prefers-reduced-motion:reduce) {
+  #neon-edge-fx i,#neon-edge-fx i::before {animation:none !important;}
+  #neon-edge-fx :is(.spark,.streak,.bit) {display:none;}
+}
+@media print {#neon-edge-fx {display:none;}}

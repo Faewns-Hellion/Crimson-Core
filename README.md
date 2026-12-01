@@ -8,23 +8,31 @@ This repository is the **Crimson Initiate** tier from my collection of modules. 
 
 | Tier | Price | Modules |
 | --- | --- | --- |
-| **Crimson Initiate** | Free | `crimson-hub`, `crimson-fantasy-armory`, `crimson-dragon-theme`, `crimson-drafts`, `crimson-icons` |
-| **Fantasy Table** | $5/month | Everything in Crimson Initiate, plus `crimson-fantasy-generator`, `crimson-shipwright`, `crimson-adaptations`, `crimson-random-items`, `crimson-bag`, `crimson-feats`, `crimson-fantasy-tokens` |
-| **Galaxy Table** | $5/month | Everything in Crimson Initiate, plus `crimson-galaxy-armory`, `neon-odyssey-generator`, `crimson-mechanic`, `crimson-rivals`, `crimson-obsidian`, `crimson-feats` |
-| **Crimson All-Access** | $10/month | All 16 public modules, every future public module, early access, dev logs and votes |
-| **Crimson Architect** | $20/month | All-Access, plus priority requests, setup help and credits |
+| **Crimson Initiate** | Free | `crimson-hub`, `crimson-fantasy-armory`, `crimson-dragon-theme`, `crimson-galaxy-theme`, `crimson-drafts`, `crimson-icons`, `crimson-obsidian`, `crimson-grimoire` |
+| **Fantasy Table** | $5/month | Everything in Crimson Initiate, plus `crimson-fantasy-generator`, `crimson-shipwright`, `crimson-adaptations`, `crimson-random-items`, `crimson-bag`, `crimson-feats`, `crimson-fantasy-tokens`, `crimson-fantasy-quests`, `crimson-casino` |
+| **Galaxy Table** | $5/month | Everything in Crimson Initiate, plus `crimson-galaxy-armory`, `neon-odyssey-generator`, `crimson-mechanic`, `crimson-rivals`, `crimson-feats`, `crimson-neon-tokens`, `crimson-galaxy-quests`, `crimson-galaxy-adaptations`, `crimson-galaxy-bag` |
+| **Crimson All-Access** | $10/month | All 26 public modules, every future public module, early access, dev logs and the working notes |
+| **Crimson Architect** | $15/month | All-Access, plus credits, a direct line and your name on something in a release |
 
 `crimson-feats` belongs to both table tiers, so it is delivered once and shared.
+
+Both interface themes and both vault readers are free. Obsidian is free software, so reading
+a vault should not cost anything either: `crimson-obsidian` searches an existing vault and
+`crimson-grimoire` reads one at the table, and `crimson-galaxy-theme` sits next to the free
+`crimson-dragon-theme` as its Galaxy counterpart.
 
 ## Free modules
 
 | Module | Version | What it does |
 | --- | --- | --- |
-| **Crimson Drafts** (`crimson-drafts`) | 0.1.1 | Persistent draft recovery for Crimson builders, Item Creator, and native document editing forms. |
-| **Crimson Dragon — Interface Theme** (`crimson-dragon-theme`) | 1.0.1 | Obsidian, crimson, and hoard-gold skin for the full in-world Foundry interface. |
-| **Crimson Fantasy Armory** (`crimson-fantasy-armory`) | 0.1.6 | A dragon-hoard character sheet for dnd5e: hoard gauge, initiative plate, item pages, rest controls and a toolbox that launches active Crimson modules. |
-| **Crimson Core** (`crimson-hub`) | 1.3.1 | Shared Crimson navigation, compatibility helpers, the Crimson Quest Board, the Crimson Garrison ledger, Crimson Fleet navigation and theme-aware interface styling. |
+| **Crimson Drafts** (`crimson-drafts`) | 0.1.2 | Persistent draft recovery for Crimson builders, Item Creator, and native document editing forms. |
+| **Crimson Dragon — Interface Theme** (`crimson-dragon-theme`) | 1.0.3 | Obsidian, crimson, and hoard-gold skin for the full in-world Foundry interface. |
+| **Crimson Fantasy Armory** (`crimson-fantasy-armory`) | 0.1.9 | A dragon-hoard character sheet for dnd5e: hoard gauge, initiative plate, item pages, rest controls and a toolbox that launches active Crimson modules. |
+| **Crimson Galaxy — Interface Theme** (`crimson-galaxy-theme`) | 0.1.0 | Deep-space interface skin with cyan accents, Atkinson Hyperlegible text, and the character sheet, inventory list, device and casino styling it ships with. |
+| **Crimson Core** (`crimson-hub`) | 1.5.4 | Shared Crimson navigation, compatibility helpers, Crimson Garrison support, Crimson Fleet navigation and theme-aware interface styling. The fantasy quest board is a separate paid module. |
+| **Crimson Grimoire** (`crimson-grimoire`) | 0.1.0 | Read a note vault at the table, with a settable vault index path in the module settings. |
 | **Crimson Icons** (`crimson-icons`) | 0.3.0 | Searchable icon library in the left scene controls, with drag-and-drop into editable image slots and supported builders. |
+| **Crimson Obsidian** (`crimson-obsidian`) | 0.4.1 | Search an existing Obsidian vault and bring its notes into Foundry journals, with a settable vault index path. |
 
 ## Install
 
