@@ -17,16 +17,19 @@
  *                    campaign-private/. Never list these in this repository.
  */
 import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
 import { join, resolve, sep } from 'node:path';
 import {
   cpSync,
   existsSync,
   mkdirSync,
+  mkdtempSync,
   readFileSync,
   rmSync,
   statSync,
   writeFileSync,
 } from 'node:fs';
+import { scrubHomePaths } from './scrub-home-paths.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const ZIP_HELPER = join(ROOT, 'tools', 'zip-module.py');
@@ -132,6 +135,9 @@ rmSync(outRoot, { recursive: true, force: true });
 
 const packagesRoot = join(outRoot, 'packages');
 mkdirSync(packagesRoot, { recursive: true });
+// Each module is staged in a temp folder so the scrub below never touches the
+// installed copy in Foundry, which local tooling still reads.
+const stageRoot = mkdtempSync(join(tmpdir(), 'crimson-tier-'));
 
 const built = new Map();
 console.log(`Packaging ${moduleIds.length} paid modules into ${outRoot}`);
@@ -140,7 +146,12 @@ for (const id of moduleIds) {
   const zipName = `${id}-${manifest.version}.zip`;
   const zipPath = join(packagesRoot, zipName);
 
-  execFileSync('python', [ZIP_HELPER, join(sourceRoot, id), zipPath], {
+  const staged = join(stageRoot, id);
+  cpSync(join(sourceRoot, id), staged, { recursive: true, force: true });
+  const scrubbed = scrubHomePaths(staged);
+  for (const file of scrubbed) console.log(`  scrubbed home path in ${id}/${file}`);
+
+  execFileSync('python', [ZIP_HELPER, staged, zipPath], {
     stdio: 'inherit',
     timeout: 10 * 60 * 1000,
   });
@@ -213,6 +224,8 @@ writeFileSync(
     2,
   )}\n`,
 );
+
+rmSync(stageRoot, { recursive: true, force: true });
 
 console.log(`\nDone. ${built.size} unique module zips across ${allTiers.length} tiers.`);
 console.log('Private output stays outside the public repository; nothing was copied into it.');

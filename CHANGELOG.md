@@ -52,6 +52,10 @@ the character sheet and its inventory lists, devices and the casino tables.
   now lists all eight modules with their current versions.
 - `tools/sync-modules.mjs` — editor backups (`.bak`, `.bak-<date>`, `.orig`) are no longer
   copied into the repository.
+- `tools/scrub-home-paths.mjs` — shared rewrite of the author's home folder to `<you>`, used
+  by both sync and tier packaging. `tools/build-tier-packages.mjs` now stages each module in
+  a temp folder and zips that, so the paid tier zips never carry the vault path either while
+  the installed modules keep it for local tooling.
 
 ---
 

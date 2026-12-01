@@ -11,7 +11,6 @@
  * The source defaults to FOUNDRY_MODULES when --source is omitted.
  */
 import { execFileSync } from 'node:child_process';
-import { homedir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
 import {
   cpSync,
@@ -21,9 +20,9 @@ import {
   readFileSync,
   rmSync,
   statSync,
-  writeFileSync,
 } from 'node:fs';
 import { applyInstallUrls } from './install-urls.mjs';
+import { scrubHomePaths } from './scrub-home-paths.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const TIERS = JSON.parse(readFileSync(join(ROOT, 'tiers.json'), 'utf8'));
@@ -36,42 +35,6 @@ const SKIP_NAMES = new Set(['.git', '.DS_Store', 'LOCK', 'Thumbs.db', 'node_modu
 const SKIP_EXTENSIONS = ['.tmp', '.zip'];
 const SKIP_MARKERS = ['.bak', '.orig'];
 
-// This repository is public. Modules that point at an Obsidian vault, or document
-// one in their README, carry the author's own home folder; that path is personal
-// and useless to anyone else, so it is rewritten as a placeholder on the way in.
-const HOME_USER = basename(homedir());
-const HOME_FORMS = [`Users\\${HOME_USER}`, `Users/${HOME_USER}`, homedir(), homedir().replaceAll('\\', '/')].filter(
-  (form) => form && form.length > 2,
-);
-// Keep the folder the path sits in, swap only the account name: C:/Users/<you>/...
-const HOME_SUBSTITUTIONS = HOME_FORMS.map((form) => [
-  form,
-  `${form.slice(0, form.lastIndexOf(HOME_USER))}<you>`,
-]);
-const TEXT_EXTENSIONS = ['.json', '.md', '.mjs', '.js', '.css', '.hbs', '.bat', '.txt', '.html'];
-
-function scrubLocalPaths(target) {
-  const changed = [];
-  const walk = (dir) => {
-    for (const entry of readdirSync(dir, { withFileTypes: true })) {
-      const full = join(dir, entry.name);
-      if (entry.isDirectory()) {
-        walk(full);
-        continue;
-      }
-      const lower = entry.name.toLowerCase();
-      if (!TEXT_EXTENSIONS.some((extension) => lower.endsWith(extension))) continue;
-      const text = readFileSync(full, 'utf8');
-      let next = text;
-      for (const [form, replacement] of HOME_SUBSTITUTIONS) next = next.split(form).join(replacement);
-      if (next === text) continue;
-      writeFileSync(full, next);
-      changed.push(full.slice(target.length + 1));
-    }
-  };
-  walk(target);
-  return changed;
-}
 
 function usage(message) {
   if (message) console.error(`\n${message}`);
@@ -136,7 +99,7 @@ function copyModule(id) {
     throw new Error(`Copy failed for ${id}: module.json is missing`);
   }
 
-  const scrubbed = scrubLocalPaths(target);
+  const scrubbed = scrubHomePaths(target);
   for (const file of scrubbed) console.log(`  scrubbed home path in ${id}/${file}`);
 
   applyInstallUrls(join(target, 'module.json'), id, manifest.version);
